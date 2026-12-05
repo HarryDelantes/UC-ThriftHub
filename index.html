@@ -18,22 +18,20 @@
     .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="bg-[#FAF8F5] text-stone-900 min-h-screen flex flex-col selection:bg-emerald-800 selection:text-lime-200">
+<body class="bg-sky-50/60 text-slate-900 min-h-screen flex flex-col selection:bg-sky-700 selection:text-yellow-300">
 
-  <!-- TOP GLASSMORPHIC NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/85 backdrop-blur-md border-b border-stone-200/80 transition-all">
+  <header class="sticky top-0 z-40 bg-sky-50/90 backdrop-blur-md border-b border-sky-200/80 transition-all">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
-      <!-- Logo & Quick Campus Selector -->
       <div class="flex items-center gap-3 shrink-0">
         <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-950 to-emerald-800 text-lime-300 font-extrabold text-base flex items-center justify-center shadow-sm tracking-tighter group-hover:scale-105 transition">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-900 to-sky-600 text-yellow-300 font-extrabold text-base flex items-center justify-center shadow-sm tracking-tighter group-hover:scale-105 transition">
             TH
           </div>
-          <span class="font-extrabold text-xl tracking-tight text-emerald-950">UC Thrift<span class="text-orange-600">Hub.</span></span>
+          <span class="font-extrabold text-xl tracking-tight text-sky-950">UC Thrift<span class="text-yellow-500">Hub.</span></span>
         </a>
 
         <div class="relative hidden md:block">
-          <select id="navCampusSelect" onchange="syncCampusFilter(this.value)" aria-label="Filter by UC Campus" class="appearance-none text-xs font-bold bg-stone-200/70 hover:bg-stone-200 text-stone-800 rounded-full pl-3.5 pr-8 py-2 border border-stone-300/70 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer transition">
+          <select id="navCampusSelect" onchange="syncCampusFilter(this.value)" aria-label="Filter by UC Campus" class="appearance-none text-xs font-bold bg-sky-100/80 hover:bg-sky-200/70 text-sky-950 rounded-full pl-3.5 pr-8 py-2 border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer transition">
             <option value="All">All UC Campuses</option>
             <option value="UC Main">UC Main</option>
             <option value="UC Banilad">UC Banilad</option>
@@ -44,54 +42,46 @@
             <option value="UC South">UC South Campus</option>
             <option value="UCMed">UCMed Clinical</option>
           </select>
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-700 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
       </div>
 
-      <!-- Search Bar -->
       <div class="flex-1 max-w-md relative">
-        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="searchInput" type="text" oninput="renderItems()" placeholder="Search thrifted items, books, calculators..." class="w-full pl-9 pr-14 py-2 text-sm bg-white/90 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white shadow-2xs transition" />
-        <kbd class="hidden lg:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-stone-400 bg-stone-100 border border-stone-200 px-1.5 py-0.5 rounded">Ctrl K</kbd>
+        <i data-lucide="search" class="w-4 h-4 text-sky-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="searchInput" type="text" oninput="renderItems()" placeholder="Search thrifted items, books, calculators..." class="w-full pl-9 pr-14 py-2 text-sm bg-white/95 border border-sky-200 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white shadow-2xs transition" />
+        <kbd class="hidden lg:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-sky-600 bg-sky-100 border border-sky-200 px-1.5 py-0.5 rounded">Ctrl K</kbd>
       </div>
 
-      <!-- Navigation Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Admin / Moderator Panel Button -->
-        <button onclick="openModal('adminModal')" class="relative flex items-center gap-1.5 text-xs font-extrabold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 rounded-full transition" title="Admin & Moderator Console">
-          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-700"></i>
+        <button onclick="openAdminConsole()" class="relative flex items-center gap-1.5 text-xs font-extrabold text-sky-950 bg-yellow-300 hover:bg-yellow-400 border border-yellow-400 px-3 py-2 rounded-full transition shadow-2xs" title="Admin & Moderator Console">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-sky-900"></i>
           <span class="hidden md:inline">Admin</span>
           <span id="adminAlertBadge" class="hidden min-w-[1.05rem] h-[1.05rem] px-1 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
 
-        <!-- My Hub (Dashboard) Button -->
-        <button onclick="openModal('myHubModal')" class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-emerald-900 bg-stone-200/60 hover:bg-stone-200 px-3 py-2 rounded-full transition" title="My Listings & Student Hub">
-          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-emerald-800"></i>
+        <button onclick="openModal('myHubModal')" class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-sky-900 hover:text-sky-950 bg-sky-100/80 hover:bg-sky-200/70 px-3 py-2 rounded-full transition" title="My Listings & Student Hub">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-sky-600"></i>
           <span>My Hub</span>
         </button>
 
-        <!-- Inbox / Meetup Offers Button -->
-        <button onclick="openModal('inboxModal')" class="relative p-2 text-stone-700 hover:bg-stone-200/70 rounded-full transition" title="Campus Meetup & Offer Inbox">
+        <button onclick="openModal('inboxModal')" class="relative p-2 text-sky-900 hover:bg-sky-200/60 rounded-full transition" title="Campus Meetup & Offer Inbox">
           <i data-lucide="bell" class="w-5 h-5"></i>
-          <span id="inboxBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          <span id="inboxBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-sky-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
         </button>
         
-        <!-- Saved Items Drawer Trigger -->
-        <button onclick="openModal('savedModal')" class="relative p-2 text-stone-700 hover:bg-stone-200/70 rounded-full transition" title="Saved Wishlist">
+        <button onclick="openModal('savedModal')" class="relative p-2 text-sky-900 hover:bg-sky-200/60 rounded-full transition" title="Saved Wishlist">
           <i data-lucide="bookmark" class="w-5 h-5"></i>
-          <span id="savedBadge" class="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-orange-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          <span id="savedBadge" class="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-yellow-400 text-sky-950 text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
         </button>
 
-        <!-- Post Button -->
-        <button onclick="openPostModal()" class="flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-sm hover:shadow transition cursor-pointer">
+        <button onclick="openPostModal()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-sm hover:shadow transition cursor-pointer">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Post</span>
         </button>
 
-        <!-- User Profile / Auth Button -->
         <div class="relative">
-          <button id="authBtn" onclick="handleAuthBtnClick()" class="flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-2xs">
-            <i data-lucide="user-check" class="w-3.5 h-3.5 text-lime-300"></i>
+          <button id="authBtn" onclick="handleAuthBtnClick()" class="flex items-center gap-2 bg-sky-950 hover:bg-sky-900 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-2xs">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-yellow-300"></i>
             <span id="authBtnLabel">Sign In</span>
           </button>
         </div>
@@ -99,75 +89,72 @@
     </div>
   </header>
 
-  <!-- HERO CAMPUS CAROUSEL BANNER -->
   <section class="max-w-7xl mx-auto w-full px-4 pt-5 sm:pt-6">
-    <div id="heroBanner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-800 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/40 transition-all">
-      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-lime-400/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl"></div>
+    <div id="heroBanner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-950 via-sky-800 to-sky-600 text-white p-6 sm:p-10 shadow-xl border border-sky-400/40 transition-all">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-yellow-300/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"></div>
 
       <div id="heroContent" class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-opacity duration-300">
         <div class="max-w-2xl space-y-3">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span id="campusCounter" class="uppercase tracking-wider text-lime-300 bg-emerald-950/60 px-3 py-1 rounded-full border border-lime-300/20">CAMPUS 1 OF 8</span>
-            <span class="inline-flex items-center gap-1.5 bg-white/10 text-emerald-100 px-3 py-1 rounded-full border border-white/15">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span id="campusCounter" class="uppercase tracking-wider text-yellow-300 bg-sky-950/70 px-3 py-1 rounded-full border border-yellow-300/30">CAMPUS 1 OF 8</span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 text-sky-100 px-3 py-1 rounded-full border border-white/15">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-yellow-300"></i>
               <span id="campusSpot">Sanciangko Lobby</span>
             </span>
-            <span id="campusLiveCountBadge" class="inline-flex items-center gap-1.5 bg-lime-400/20 text-lime-200 px-3 py-1 rounded-full border border-lime-300/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-lime-300 animate-pulse"></span>
+            <span id="campusLiveCountBadge" class="inline-flex items-center gap-1.5 bg-yellow-400/20 text-yellow-200 px-3 py-1 rounded-full border border-yellow-300/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-yellow-300 animate-pulse"></span>
               <span id="campusLiveCount">10 active listings</span>
             </span>
           </div>
 
           <h1 id="campusTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">UC Main Student Marketplace</h1>
-          <p id="campusDesc" class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.</p>
-          <p id="campusTags" class="text-xs font-semibold text-orange-300 tracking-wide">Engineering • CCS • Criminology • Customs Admin</p>
+          <p id="campusDesc" class="text-sm sm:text-base text-sky-100/95 leading-relaxed">Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.</p>
+          <p id="campusTags" class="text-xs font-semibold text-yellow-300 tracking-wide">Engineering • CCS • Criminology • Customs Admin</p>
           
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button id="browseCampusBtn" onclick="filterByActiveSlide()" class="bg-lime-300 hover:bg-lime-200 text-emerald-950 font-extrabold text-sm px-5 py-2.5 rounded-full transition shadow-md flex items-center gap-1.5">
+            <button id="browseCampusBtn" onclick="filterByActiveSlide()" class="bg-yellow-400 hover:bg-yellow-300 text-sky-950 font-extrabold text-sm px-5 py-2.5 rounded-full transition shadow-md flex items-center gap-1.5">
               <span id="browseCampusBtnText">Browse UC Main</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <button onclick="openPostModal()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-5 py-2.5 rounded-full backdrop-blur transition">
+            <button onclick="openPostModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm px-5 py-2.5 rounded-full backdrop-blur transition">
               Post Listing
             </button>
-            <button onclick="openModal('adminModal')" class="md:hidden bg-amber-400/20 border border-amber-300/30 text-amber-200 font-semibold text-sm px-4 py-2.5 rounded-full">
+            <button onclick="openAdminConsole()" class="md:hidden bg-yellow-300/25 border border-yellow-300/40 text-yellow-200 font-semibold text-sm px-4 py-2.5 rounded-full">
               Admin Panel
             </button>
           </div>
         </div>
 
-        <!-- Interactive Quick Stats Box -->
-        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 bg-emerald-950/55 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-emerald-500/25 shrink-0 lg:w-60">
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 bg-sky-950/60 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-sky-400/30 shrink-0 lg:w-60">
           <div onclick="openModal('savedModal')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] text-emerald-200 font-semibold">Saved Wishlist</span>
-              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-lime-300 group-hover:scale-110 transition"></i>
+              <span class="text-[11px] text-sky-200 font-semibold">Saved Wishlist</span>
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
             </div>
             <div id="heroSavedCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0 saved</div>
           </div>
           <div onclick="setQuickTab('Flash')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] text-orange-300 font-semibold">Flash Market</span>
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-orange-400 group-hover:scale-110 transition"></i>
+              <span class="text-[11px] text-yellow-300 font-semibold">Flash Market</span>
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
             </div>
             <div id="heroFlashCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 flash deal</div>
           </div>
           <div onclick="setQuickTab('Swaps')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] text-lime-300 font-semibold">Direct Swaps</span>
-              <i data-lucide="repeat" class="w-3.5 h-3.5 text-lime-300 group-hover:scale-110 transition"></i>
+              <span class="text-[11px] text-sky-200 font-semibold">Direct Swaps</span>
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
             </div>
             <div id="heroSwapCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 available</div>
           </div>
         </div>
       </div>
 
-      <!-- Slide Controls -->
       <div class="relative z-10 mt-6 flex items-center justify-between border-t border-white/15 pt-4">
         <div class="flex items-center gap-3">
           <div id="slideDots" class="flex gap-1.5"></div>
-          <span id="carouselStatusText" class="hidden sm:inline text-[11px] text-emerald-200/70 font-medium">Auto-rotating campuses</span>
+          <span id="carouselStatusText" class="hidden sm:inline text-[11px] text-sky-200/80 font-medium">Auto-rotating campuses</span>
         </div>
         <div class="flex gap-2">
           <button onclick="prevSlide()" aria-label="Previous campus" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
@@ -177,44 +164,40 @@
     </div>
   </section>
 
-  <!-- BROWSE BY CATEGORY WITH ICONS & LIVE COUNTS -->
   <section class="max-w-7xl mx-auto w-full px-4 pt-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3.5">
       <div>
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">BROWSE BY CATEGORY</h2>
-        <p class="text-sm text-stone-500">Filter campus listings by verified department books, uniforms, calculators, and supplies</p>
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-700">BROWSE BY CATEGORY</h2>
+        <p class="text-sm text-slate-500">Filter campus listings by verified department books, uniforms, calculators, and supplies</p>
       </div>
     </div>
     <div id="categoryChips" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
   </section>
 
-  <!-- CAMPUS MARKETPLACE FEED -->
   <main id="feedSection" class="max-w-7xl mx-auto w-full px-4 py-7 flex-1">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
       <div>
         <div class="flex items-center gap-2.5">
-          <h2 class="text-2xl font-extrabold text-stone-900">Campus Thrift Feed</h2>
-          <span id="feedResultCount" class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full">10 items</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Campus Thrift Feed</h2>
+          <span id="feedResultCount" class="text-xs font-extrabold bg-yellow-300 text-sky-950 px-2.5 py-1 rounded-full">10 items</span>
         </div>
-        <p class="text-sm text-stone-500">Click any item card for Quick-View, reporting, meetup spot details & Q&A</p>
+        <p class="text-sm text-slate-500">Click any item card for Quick-View, reporting, meetup spot details & Q&A</p>
       </div>
 
-      <!-- Type Tabs -->
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-full bg-stone-200/80 p-1 text-xs font-bold">
-          <button onclick="setTypeFilter('All')" id="tab-All" class="type-tab px-3.5 py-1.5 rounded-full bg-white text-emerald-950 shadow-sm transition">All Items</button>
-          <button onclick="setTypeFilter('Swaps')" id="tab-Swaps" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">Swaps</button>
-          <button onclick="setTypeFilter('Free')" id="tab-Free" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">Free Items</button>
-          <button onclick="setTypeFilter('Flash')" id="tab-Flash" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">⚡ Flash</button>
+        <div class="inline-flex rounded-full bg-sky-100/90 p-1 text-xs font-bold border border-sky-200/70">
+          <button onclick="setTypeFilter('All')" id="tab-All" class="type-tab px-3.5 py-1.5 rounded-full bg-white text-sky-950 shadow-sm transition">All Items</button>
+          <button onclick="setTypeFilter('Swaps')" id="tab-Swaps" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">Swaps</button>
+          <button onclick="setTypeFilter('Free')" id="tab-Free" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">Free Items</button>
+          <button onclick="setTypeFilter('Flash')" id="tab-Flash" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">⚡ Flash</button>
         </div>
       </div>
     </div>
 
-    <!-- ADVANCED FEED CONTROLS BAR -->
-    <div class="bg-white border border-stone-200/90 rounded-2xl p-3 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+    <div class="bg-white border border-sky-200/80 rounded-2xl p-3 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
       <div class="flex flex-wrap items-center gap-2">
         <div class="relative">
-          <select id="feedCampusSelect" onchange="syncCampusFilter(this.value)" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+          <select id="feedCampusSelect" onchange="syncCampusFilter(this.value)" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="All">Campus: All</option>
             <option value="UC Main">UC Main</option>
             <option value="UC Banilad">UC Banilad</option>
@@ -225,150 +208,145 @@
             <option value="UC South">UC South</option>
             <option value="UCMed">UCMed</option>
           </select>
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
 
         <div class="relative">
-          <select id="conditionFilterSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+          <select id="conditionFilterSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="All">Condition: Any</option>
             <option value="Brand New">Brand New</option>
             <option value="Like New">Like New</option>
             <option value="Gently Used">Gently Used</option>
             <option value="Fair / Academic Usable">Fair / Academic Usable</option>
           </select>
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
 
-        <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-xs font-bold text-orange-600 hover:text-orange-700 px-2.5 py-1.5 rounded-full hover:bg-orange-50 transition flex items-center gap-1">
+        <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-xs font-bold text-sky-800 bg-yellow-200 hover:bg-yellow-300 px-3 py-1.5 rounded-full transition flex items-center gap-1">
           <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset
         </button>
       </div>
 
       <div class="flex items-center gap-2 ml-auto">
         <div class="relative">
-          <select id="sortSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+          <select id="sortSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="newest">Sort: Newest</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
             <option value="discount">Biggest Discount</option>
             <option value="views">Most Viewed</option>
           </select>
-          <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-sky-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
 
-        <div class="inline-flex rounded-full bg-stone-100 p-1 border border-stone-200">
-          <button onclick="setViewMode('grid')" id="viewGridBtn" title="Grid View" class="p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition">
+        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-200">
+          <button onclick="setViewMode('grid')" id="viewGridBtn" title="Grid View" class="p-1.5 rounded-full bg-white text-sky-900 shadow-2xs transition">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
           </button>
-          <button onclick="setViewMode('compact')" id="viewCompactBtn" title="Compact List View" class="p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition">
+          <button onclick="setViewMode('compact')" id="viewCompactBtn" title="Compact List View" class="p-1.5 rounded-full text-sky-600 hover:text-sky-900 transition">
             <i data-lucide="list" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Product Grid / Compact Container -->
     <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
-      <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-sky-200">
+      <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3">
         <i data-lucide="search-x" class="w-6 h-6"></i>
       </div>
-      <p class="text-lg font-bold text-stone-700">No campus listings match your filter.</p>
-      <p class="text-sm text-stone-500 mt-1">Try resetting filters or post the first listing for your campus!</p>
-      <button onclick="resetFilters()" class="mt-4 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Reset All Filters</button>
+      <p class="text-lg font-bold text-slate-800">No campus listings match your filter.</p>
+      <p class="text-sm text-slate-500 mt-1">Try resetting filters or post the first listing for your campus!</p>
+      <button onclick="resetFilters()" class="mt-4 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Reset All Filters</button>
     </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#0C1D18] text-stone-300 mt-12">
+  <footer class="bg-sky-950 text-sky-100 mt-12">
     <div class="max-w-7xl mx-auto px-4 py-12">
       <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
         <div class="max-w-lg space-y-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-800 text-lime-300 font-extrabold flex items-center justify-center tracking-tighter">TH</div>
-            <span class="font-extrabold text-xl text-white">UC Thrift<span class="text-orange-500">Hub.</span></span>
+            <div class="w-8 h-8 rounded-lg bg-sky-600 text-yellow-300 font-extrabold flex items-center justify-center tracking-tighter">TH</div>
+            <span class="font-extrabold text-xl text-white">UC Thrift<span class="text-yellow-400">Hub.</span></span>
           </div>
-          <p class="text-sm text-stone-400 leading-relaxed">
+          <p class="text-sm text-sky-200/80 leading-relaxed">
             Peer-to-peer sustainable student marketplace for the University of Cebu community. Connect with fellow Webmasters across all 8 campuses to buy, sell, and swap textbooks, uniforms, reviewers, and supplies safely.
           </p>
         </div>
 
-        <div class="bg-emerald-950/80 border border-emerald-800/60 rounded-2xl p-4 max-w-xs space-y-1.5">
-          <div class="text-xs font-extrabold text-lime-300 flex items-center gap-1.5">
+        <div class="bg-sky-900/70 border border-sky-700/60 rounded-2xl p-4 max-w-xs space-y-1.5">
+          <div class="text-xs font-extrabold text-yellow-300 flex items-center gap-1.5">
             <i data-lucide="shield-check" class="w-4 h-4"></i> Verified Campus Meetups Only
           </div>
-          <p class="text-xs text-stone-400 leading-relaxed">
+          <p class="text-xs text-sky-200/80 leading-relaxed">
             Meet at designated campus lobbies or atriums during school hours. Inspect items before exchanging cash or swap goods.
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-stone-300 mt-8 pb-8 border-b border-emerald-900/60">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-sky-200 mt-8 pb-8 border-b border-sky-800">
         <div class="flex flex-wrap gap-6">
-          <button onclick="showInfoModal('About UC ThriftHub', 'UC ThriftHub is an exclusive peer-to-peer student thrift and barter exchange built for University of Cebu students across all 8 campuses.')" class="hover:text-lime-300">About</button>
-          <button onclick="showInfoModal('Developers', 'Built by University of Cebu Webmasters student developers.')" class="hover:text-lime-300">Developers</button>
-          <button onclick="showInfoModal('Campus Safety', 'Always meet in designated campus meetup spots (e.g., Sanciangko Lobby, Banilad Atrium) during school hours and inspect items before paying.')" class="hover:text-lime-300">Campus Safety</button>
-          <button onclick="openModal('adminModal')" class="text-amber-300 hover:text-amber-200">Admin / Moderator Console</button>
-          <button onclick="showInfoModal('Honor Code & Terms', 'All listings must comply with UC Student Manual guidelines. Prohibited items will be removed immediately.')" class="hover:text-lime-300">Honor Code & Terms</button>
+          <button onclick="showInfoModal('About UC ThriftHub', 'UC ThriftHub is an exclusive peer-to-peer student thrift and barter exchange built for University of Cebu students across all 8 campuses.')" class="hover:text-yellow-300">About</button>
+          <button onclick="showInfoModal('Developers', 'Built by University of Cebu Webmasters student developers.')" class="hover:text-yellow-300">Developers</button>
+          <button onclick="showInfoModal('Campus Safety', 'Always meet in designated campus meetup spots (e.g., Sanciangko Lobby, Banilad Atrium) during school hours and inspect items before paying.')" class="hover:text-yellow-300">Campus Safety</button>
+          <button onclick="openAdminConsole()" class="text-yellow-300 hover:text-yellow-200">Admin / Moderator Console</button>
+          <button onclick="showInfoModal('Honor Code & Terms', 'All listings must comply with UC Student Manual guidelines. Prohibited items will be removed immediately.')" class="hover:text-yellow-300">Honor Code & Terms</button>
         </div>
 
-        <button onclick="resetDemoData()" class="text-stone-400 hover:text-orange-400 underline underline-offset-4 transition">
+        <button onclick="resetDemoData()" class="text-sky-300 hover:text-yellow-300 underline underline-offset-4 transition">
           Reset Demo Data
         </button>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-sky-400 gap-2">
         <span>© 2026 UC ThriftHub • University of Cebu Student Exchange</span>
-        <span class="text-emerald-400/80 font-semibold">University of Cebu Webmasters</span>
+        <span class="text-yellow-300 font-semibold">University of Cebu Webmasters</span>
       </div>
     </div>
   </footer>
 
-
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 animate-fade-up">
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-sky-200 animate-fade-up">
       <div id="detailModalContent"></div>
     </div>
   </div>
 
-
-  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
-        <h3 id="actionModalTitle" class="text-lg font-extrabold text-stone-900">Contact Seller</h3>
-        <button onclick="closeModal('actionModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 id="actionModalTitle" class="text-lg font-extrabold text-sky-950">Contact Seller</h3>
+        <button onclick="closeModal('actionModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <div id="actionItemSummary" class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200/80 text-sm"></div>
+      <div id="actionItemSummary" class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200/80 text-sm"></div>
 
       <form onsubmit="submitAction(event)" class="space-y-3.5">
         <div id="offerPriceSection" class="space-y-2">
-          <label class="block text-xs font-bold text-stone-700">Offer Option</label>
+          <label class="block text-xs font-bold text-slate-700">Offer Option</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="offerListedBtn" onclick="setOfferMode('listed')" class="py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 text-xs font-extrabold transition">
+            <button type="button" id="offerListedBtn" onclick="setOfferMode('listed')" class="py-2 px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-950 text-xs font-extrabold transition">
               Listed Price (<span id="listedPriceTag">₱0</span>)
             </button>
-            <button type="button" id="offerCounterBtn" onclick="setOfferMode('counter')" class="py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition">
+            <button type="button" id="offerCounterBtn" onclick="setOfferMode('counter')" class="py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:border-sky-600 transition">
               Student Counter-Offer
             </button>
           </div>
           <div id="counterPriceWrapper" class="hidden pt-1">
-            <label class="block text-[11px] font-bold text-stone-600 mb-1">Your Proposed Budget (₱)</label>
-            <input id="counterPriceInput" type="number" min="0" class="w-full px-3.5 py-2 text-sm font-bold border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Your Proposed Budget (₱)</label>
+            <input id="counterPriceInput" type="number" min="0" class="w-full px-3.5 py-2 text-sm font-bold border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
 
         <div id="swapOfferSection" class="hidden">
-          <label class="block text-xs font-bold text-stone-700 mb-1">Item You're Offering to Swap</label>
-          <input id="swapOfferItemInput" placeholder="e.g. Scientific Calculator or Engineering Drawing Kit" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Item You're Offering to Swap</label>
+          <input id="swapOfferItemInput" placeholder="e.g. Scientific Calculator or Engineering Drawing Kit" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Safe Meetup Spot</label>
-            <select id="meetupSpotSelect" class="w-full px-3 py-2 text-xs font-semibold border border-stone-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Safe Meetup Spot</label>
+            <select id="meetupSpotSelect" class="w-full px-3 py-2 text-xs font-semibold border border-sky-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
               <option>Sanciangko Lobby</option>
               <option>Banilad Atrium</option>
               <option>Main Library Entrance</option>
@@ -378,8 +356,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Preferred Time Slot</label>
-            <select id="meetupTimeSelect" class="w-full px-3 py-2 text-xs font-semibold border border-stone-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Time Slot</label>
+            <select id="meetupTimeSelect" class="w-full px-3 py-2 text-xs font-semibold border border-sky-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
               <option>Today • 12:00 PM (Lunch)</option>
               <option>Today • 4:30 PM (Dismissal)</option>
               <option>Tomorrow • 10:00 AM</option>
@@ -390,44 +368,43 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Note to Seller</label>
-          <textarea id="actionMessage" required rows="2" class="w-full p-3 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Hi! Can we meet between classes?"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Note to Seller</label>
+          <textarea id="actionMessage" required rows="2" class="w-full p-3 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Hi! Can we meet between classes?"></textarea>
         </div>
 
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition">
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition">
           Send Request to Webmaster
         </button>
       </form>
     </div>
   </div>
 
-
-  <div id="postModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+  <div id="postModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900">Post Campus Listing</h3>
-          <p class="text-xs text-stone-500">Zero platform fees for verified UC student trades</p>
+          <h3 class="text-lg font-extrabold text-sky-950">Post Campus Listing</h3>
+          <p class="text-xs text-slate-500">Zero platform fees for verified UC student trades</p>
         </div>
-        <button onclick="closeModal('postModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('postModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <form onsubmit="handleCreateListing(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1.5">Choose Item Icon</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Choose Item Icon</label>
           <div id="emojiPicker" class="flex flex-wrap gap-1.5"></div>
           <input type="hidden" id="newEmoji" value="📘" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Item Title</label>
-          <input id="newTitle" required placeholder="e.g. Casio fx-991ES Plus Scientific Calculator" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Item Title</label>
+          <input id="newTitle" required placeholder="e.g. Casio fx-991ES Plus Scientific Calculator" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Campus</label>
-            <select id="newCampus" onchange="autoFillMeetupSpot()" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Campus</label>
+            <select id="newCampus" onchange="autoFillMeetupSpot()" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl bg-white">
               <option value="UC Main">UC Main</option>
               <option value="UC Banilad">UC Banilad</option>
               <option value="UC LM">UC LM</option>
@@ -439,8 +416,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Category</label>
-            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl bg-white">
               <option>Textbooks & Reviewers</option>
               <option>Uniforms & Apparel</option>
               <option>Calculators & Electronics</option>
@@ -454,8 +431,8 @@
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Listing Type</label>
-            <select id="newType" onchange="togglePriceField()" class="w-full px-2.5 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Listing Type</label>
+            <select id="newType" onchange="togglePriceField()" class="w-full px-2.5 py-2 text-sm border border-sky-200 rounded-xl bg-white">
               <option value="Sale">For Sale</option>
               <option value="Swap">Direct Swap</option>
               <option value="Free">Free Item</option>
@@ -463,24 +440,24 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Price (₱)</label>
-            <input id="newPrice" type="number" min="0" value="250" required class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Price (₱)</label>
+            <input id="newPrice" type="number" min="0" value="250" required class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Orig. Price</label>
-            <input id="newOrigPrice" type="number" min="0" placeholder="Optional" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Orig. Price</label>
+            <input id="newOrigPrice" type="number" min="0" placeholder="Optional" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl" />
           </div>
         </div>
 
         <div id="swapForWrapper" class="hidden">
-          <label class="block text-xs font-bold text-teal-800 mb-1">Looking to Swap For</label>
-          <input id="newSwapFor" placeholder="e.g. PATHFIT 2 textbook, drafting ruler, or index cards" class="w-full px-3.5 py-2 text-sm border border-teal-300 bg-teal-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-700" />
+          <label class="block text-xs font-bold text-sky-900 mb-1">Looking to Swap For</label>
+          <input id="newSwapFor" placeholder="e.g. PATHFIT 2 textbook, drafting ruler, or index cards" class="w-full px-3.5 py-2 text-sm border border-sky-300 bg-sky-50/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Condition</label>
-            <select id="newCondition" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Condition</label>
+            <select id="newCondition" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl bg-white">
               <option>Brand New</option>
               <option>Like New</option>
               <option>Gently Used</option>
@@ -488,115 +465,109 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Preferred Meetup Spot</label>
-            <input id="newMeetupSpot" value="Sanciangko Lobby" required class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Meetup Spot</label>
+            <input id="newMeetupSpot" value="Sanciangko Lobby" required class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Item Description & Notes</label>
-          <textarea id="newDescription" rows="2" required placeholder="Mention edition, size, minor wear, or included accessories..." class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Item Description & Notes</label>
+          <textarea id="newDescription" rows="2" required placeholder="Mention edition, size, minor wear, or included accessories..." class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
         </div>
 
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
           Publish to UC ThriftHub
         </button>
       </form>
     </div>
   </div>
 
-
-  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-stone-200 animate-fade-up">
-      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
+      <div class="p-5 border-b border-sky-100 flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
-            <i data-lucide="message-square-heart" class="w-5 h-5 text-emerald-700"></i>
+          <h3 class="text-lg font-extrabold text-sky-950 flex items-center gap-2">
+            <i data-lucide="message-square-heart" class="w-5 h-5 text-sky-600"></i>
             Campus Meetup & Offer Inbox
           </h3>
-          <p class="text-xs text-stone-500">Track buy offers, swap proposals & live meetup coordination</p>
+          <p class="text-xs text-slate-500">Track buy offers, swap proposals & live meetup coordination</p>
         </div>
-        <button onclick="closeModal('inboxModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('inboxModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="inboxContainer" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
     </div>
   </div>
 
-
-  <div id="myHubModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-stone-200 animate-fade-up">
-      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+  <div id="myHubModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
+      <div class="p-5 border-b border-sky-100 flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900">My Webmaster Hub</h3>
-          <p id="myHubSubtitle" class="text-xs text-stone-500">Manage your active listings, swaps, and student profile</p>
+          <h3 class="text-lg font-extrabold text-sky-950">My Webmaster Hub</h3>
+          <p id="myHubSubtitle" class="text-xs text-slate-500">Manage your active listings, swaps, and student profile</p>
         </div>
-        <button onclick="closeModal('myHubModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('myHubModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="myHubContainer" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
     </div>
   </div>
 
-
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-extrabold text-stone-900">Webmaster Sign In</h3>
-        <button onclick="closeModal('authModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 class="text-lg font-extrabold text-sky-950">Webmaster Sign In</h3>
+        <button onclick="closeModal('authModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="handleSignIn(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Student Name</label>
-          <input id="studentNameInput" required placeholder="e.g. Juan Dela Cruz" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student Name</label>
+          <input id="studentNameInput" required placeholder="e.g. Juan Dela Cruz" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Department / Course</label>
-          <input id="studentDeptInput" required placeholder="e.g. BSIT - 3rd Year (UC Main)" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Department / Course</label>
+          <input id="studentDeptInput" required placeholder="e.g. BSIT - 3rd Year (UC Main)" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">UC Student ID / Email</label>
-          <input id="studentEmailInput" required placeholder="21409876@uc.edu.ph" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">UC Student ID / Email</label>
+          <input id="studentEmailInput" required placeholder="21409876@uc.edu.ph" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm transition">Verify & Sign In</button>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-sm transition">Verify & Sign In</button>
       </form>
     </div>
   </div>
 
-
-  <div id="savedModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+  <div id="savedModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-extrabold text-stone-900">Saved Campus Wishlist</h3>
-        <button onclick="closeModal('savedModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 class="text-lg font-extrabold text-sky-950">Saved Campus Wishlist</h3>
+        <button onclick="closeModal('savedModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="savedListContainer" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
     </div>
   </div>
 
-
-  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3 border border-stone-200 animate-fade-up">
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
-        <h3 id="infoModalTitle" class="text-lg font-extrabold text-stone-900"></h3>
-        <button onclick="closeModal('infoModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 id="infoModalTitle" class="text-lg font-extrabold text-sky-950"></h3>
+        <button onclick="closeModal('infoModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p id="infoModalBody" class="text-sm text-stone-600 whitespace-pre-line leading-relaxed"></p>
+      <p id="infoModalBody" class="text-sm text-slate-600 whitespace-pre-line leading-relaxed"></p>
     </div>
   </div>
 
-
-  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <h3 class="text-lg font-extrabold text-red-700 flex items-center gap-2">
           <i data-lucide="flag" class="w-5 h-5"></i> Report Campus Listing
         </h3>
-        <button onclick="closeModal('reportModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('reportModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="reportItemSummary" class="p-3 rounded-2xl bg-red-50 border border-red-200/80 text-xs text-red-950"></div>
       <form onsubmit="submitListingReport(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Violation Reason</label>
-          <select id="reportReasonSelect" class="w-full px-3 py-2 text-xs font-bold border border-stone-200 rounded-xl bg-white">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Violation Reason</label>
+          <select id="reportReasonSelect" class="w-full px-3 py-2 text-xs font-bold border border-sky-200 rounded-xl bg-white">
             <option value="Prohibited Campus Item">Prohibited Campus Item (UC Honor Code)</option>
             <option value="Suspected Scam / Fake Price">Suspected Scam / Unrealistic Pricing</option>
             <option value="Counterfeit / Misleading Details">Counterfeit / Misleading Details</option>
@@ -605,8 +576,8 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Additional Details for Moderator</label>
-          <textarea id="reportNotesInput" required rows="2" placeholder="Describe why this listing needs moderator review..." class="w-full p-3 text-xs border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-600"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Additional Details for Moderator</label>
+          <textarea id="reportNotesInput" required rows="2" placeholder="Describe why this listing needs moderator review..." class="w-full p-3 text-xs border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-600"></textarea>
         </div>
         <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-sm transition">
           Submit Report to Admin / Moderator
@@ -615,67 +586,89 @@
     </div>
   </div>
 
-  <!-- =========================================================
-        ADMIN / MODERATOR CONSOLE (USE CASE DIAGRAM)
-       1. Manage Accounts -> Suspend / Reject Account
-       2. Manage Listings & Reports -> View Reported Listings, Remove / Restrict Listing
-       3. Monitor Campus Transactions -> Flag Suspicious Activity
-  ========================================================== -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-stone-200 animate-fade-up overflow-hidden">
-      <!-- Admin Header -->
-      <div class="bg-stone-950 text-white p-5 flex items-center justify-between gap-4">
+  <div id="adminPasswordModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-yellow-300 text-sky-950 flex items-center justify-center">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-base font-extrabold text-sky-950">Admin Access</h3>
+        </div>
+        <button onclick="closeModal('adminPasswordModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">Enter the administrator password to open the UC Trust & Safety Console.</p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="adminPasswordInput" type="password" required placeholder="Enter admin password" class="w-full px-3.5 py-2.5 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <p id="adminPasswordError" class="hidden text-xs font-bold text-red-600 mt-1.5">Incorrect password. Please try again.</p>
+        </div>
+        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-2.5 rounded-xl text-sm shadow-sm transition">
+          Unlock Admin Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up overflow-hidden">
+      <div class="bg-sky-950 text-white p-5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-2xl bg-yellow-400/20 border border-yellow-300/40 text-yellow-300 flex items-center justify-center">
             <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Admin / Moderator Console</h3>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-stone-950 px-2 py-0.5 rounded-full">UC Trust & Safety</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-yellow-400 text-sky-950 px-2 py-0.5 rounded-full">UC Trust & Safety</span>
             </div>
-            <p class="text-xs text-stone-400">Account Governance, Listing Moderation & Campus Transaction Monitoring</p>
+            <p class="text-xs text-sky-200/80">Account Governance, Listing Moderation & Campus Transaction Monitoring</p>
           </div>
         </div>
-        <button onclick="closeModal('adminModal')" class="p-2 rounded-full text-stone-400 hover:bg-white/10 hover:text-white transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="lockAdminConsole()" class="text-xs font-bold bg-white/10 hover:bg-white/20 text-yellow-300 px-3 py-1.5 rounded-full transition flex items-center gap-1">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock
+          </button>
+          <button onclick="closeModal('adminModal')" class="p-2 rounded-full text-sky-300 hover:bg-white/10 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- Use Case Navigation Tabs -->
-      <div class="bg-stone-100 px-5 pt-3 border-b border-stone-200 flex gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="setAdminTab('accounts')" id="adminTab-accounts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-emerald-950 border-t border-x border-stone-200 flex items-center gap-1.5 shrink-0">
-          <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-700"></i>
+      <div class="bg-sky-50 px-5 pt-3 border-b border-sky-200 flex gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setAdminTab('accounts')" id="adminTab-accounts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0">
+          <i data-lucide="users" class="w-3.5 h-3.5 text-sky-600"></i>
           <span>Manage Accounts</span>
-          <span id="tabCount-accounts" class="text-[10px] bg-stone-200 text-stone-700 px-1.5 py-0.2 rounded-full">0</span>
+          <span id="tabCount-accounts" class="text-[10px] bg-sky-100 text-sky-900 px-1.5 py-0.2 rounded-full">0</span>
         </button>
-        <button onclick="setAdminTab('listings')" id="adminTab-listings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-stone-900 flex items-center gap-1.5 shrink-0">
+        <button onclick="setAdminTab('listings')" id="adminTab-listings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
           <i data-lucide="flag" class="w-3.5 h-3.5 text-red-600"></i>
           <span>Manage Listings & Reports</span>
           <span id="tabCount-listings" class="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.2 rounded-full">0</span>
         </button>
-        <button onclick="setAdminTab('transactions')" id="adminTab-transactions" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-stone-900 flex items-center gap-1.5 shrink-0">
-          <i data-lucide="activity" class="w-3.5 h-3.5 text-amber-600"></i>
+        <button onclick="setAdminTab('transactions')" id="adminTab-transactions" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
+          <i data-lucide="activity" class="w-3.5 h-3.5 text-yellow-600"></i>
           <span>Monitor Campus Transactions</span>
-          <span id="tabCount-transactions" class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded-full">0</span>
+          <span id="tabCount-transactions" class="text-[10px] bg-yellow-200 text-sky-950 px-1.5 py-0.2 rounded-full">0</span>
         </button>
       </div>
 
-      <!-- Admin Content Body -->
-      <div id="adminModalBody" class="p-5 overflow-y-auto flex-1 bg-[#FAF8F5] space-y-4"></div>
+      <div id="adminModalBody" class="p-5 overflow-y-auto flex-1 bg-sky-50/50 space-y-4"></div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-950 text-lime-200 border border-emerald-700 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-300 shrink-0"></i>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-sky-950 text-yellow-300 border border-sky-700 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-yellow-300 shrink-0"></i>
     <span id="toastText"></span>
   </div>
 
   <script>
-    // =========================================================
-    // 1. CAMPUS & CATEGORY METADATA
-    // =========================================================
+    const ADMIN_PASSWORD = "123";
+    let isAdminUnlocked = false;
+
     const campuses = [
       { id: "UC Main", spot: "Sanciangko Lobby", title: "UC Main Student Marketplace", desc: "Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.", tags: "Engineering • CCS • Criminology • Customs Admin" },
       { id: "UC Banilad", spot: "Banilad Atrium", title: "UC Banilad Peer Exchange", desc: "Buy, sell, and swap clinical scrubs, nursing duty kits, and dorm essentials.", tags: "Nursing • Allied Health • CBA • Medicine" },
@@ -700,9 +693,6 @@
 
     const emojiChoices = ["📘", "🧮", "👕", "👖", "📱", "👜", "🎄", "🧽", "🩺", "📐", "💻", "🎒", "🔬", "⚓", "📚"];
 
-    // =========================================================
-    // 2. INITIAL MARKETPLACE ITEMS, ACCOUNTS, REPORTS & TRANSACTIONS
-    // =========================================================
     const defaultItems = [
       {
         id: 1, title: "Customized Fuzzy wires Christmas Tree", category: "Crafts", campus: "UC Main",
@@ -872,10 +862,7 @@
       }
     ];
 
-    // =========================================================
-    // 3. STATE & LOCALSTORAGE PERSISTENCE
-    // =========================================================
-    const STORAGE_KEY = "uc_thrifthub_v3_admin";
+    const STORAGE_KEY = "uc_thrifthub_v4_skyblue_yellow";
     let items = [];
     let savedIds = new Set();
     let messages = [];
@@ -948,9 +935,36 @@
       showToast("Demo data & Admin Console restored to defaults");
     }
 
-    // =========================================================
-    // 4. HERO CAROUSEL
-    // =========================================================
+    function openAdminConsole() {
+      if (isAdminUnlocked) {
+        openModal("adminModal");
+      } else {
+        document.getElementById("adminPasswordInput").value = "";
+        document.getElementById("adminPasswordError").classList.add("hidden");
+        openModal("adminPasswordModal");
+        setTimeout(() => document.getElementById("adminPasswordInput").focus(), 50);
+      }
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById("adminPasswordInput").value;
+      if (inputVal === ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        closeModal("adminPasswordModal");
+        openModal("adminModal");
+        showToast("Admin Console unlocked");
+      } else {
+        document.getElementById("adminPasswordError").classList.remove("hidden");
+      }
+    }
+
+    function lockAdminConsole() {
+      isAdminUnlocked = false;
+      closeModal("adminModal");
+      showToast("Admin Console locked");
+    }
+
     function renderSlide() {
       const c = campuses[currentSlide];
       const campusCount = items.filter(i => i.campus === c.id && i.status === "Active").length;
@@ -965,7 +979,7 @@
 
       const dots = document.getElementById("slideDots");
       dots.innerHTML = campuses.map((_, idx) => `
-        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentSlide ? 'w-7 bg-lime-300' : 'w-2 bg-white/30 hover:bg-white/50'}"></button>
+        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentSlide ? 'w-7 bg-yellow-300' : 'w-2 bg-white/35 hover:bg-white/60'}"></button>
       `).join("");
     }
 
@@ -996,9 +1010,7 @@
       document.getElementById("feedSection").scrollIntoView({ behavior: "smooth" });
     }
 
-  
     function getVisibleItems() {
-      // Hide items Removed by Admin; show Active, Restricted (with warning), and Sold
       return items.filter(i => i.status !== "Removed");
     }
 
@@ -1013,12 +1025,12 @@
         return `
           <button onclick="selectCategory('${cat.name}')" class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${
             active
-              ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm'
-              : 'bg-white text-stone-700 border-stone-200 hover:border-emerald-700 hover:bg-emerald-50/40'
+              ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+              : 'bg-white text-slate-700 border-sky-200 hover:border-sky-500 hover:bg-sky-50'
           }">
-            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${active ? 'text-lime-300' : 'text-emerald-700'}"></i>
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${active ? 'text-yellow-300' : 'text-sky-600'}"></i>
             <span>${cat.name}</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${active ? 'bg-emerald-950/60 text-lime-200' : 'bg-stone-100 text-stone-500'}">${count}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${active ? 'bg-sky-900/70 text-yellow-200' : 'bg-sky-100 text-sky-800'}">${count}</span>
           </button>
         `;
       }).join("");
@@ -1041,13 +1053,13 @@
     function setTypeFilter(type) {
       selectedType = type;
       document.querySelectorAll(".type-tab").forEach(btn => {
-        btn.classList.remove("bg-white", "text-emerald-950", "shadow-sm");
-        btn.classList.add("text-stone-600");
+        btn.classList.remove("bg-white", "text-sky-950", "shadow-sm");
+        btn.classList.add("text-sky-800");
       });
       const activeBtn = document.getElementById(`tab-${type}`);
       if (activeBtn) {
-        activeBtn.classList.add("bg-white", "text-emerald-950", "shadow-sm");
-        activeBtn.classList.remove("text-stone-600");
+        activeBtn.classList.add("bg-white", "text-sky-950", "shadow-sm");
+        activeBtn.classList.remove("text-sky-800");
       }
       renderItems();
     }
@@ -1062,11 +1074,11 @@
       const gridBtn = document.getElementById("viewGridBtn");
       const compactBtn = document.getElementById("viewCompactBtn");
       if (mode === "grid") {
-        gridBtn.className = "p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition";
-        compactBtn.className = "p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition";
+        gridBtn.className = "p-1.5 rounded-full bg-white text-sky-900 shadow-2xs transition";
+        compactBtn.className = "p-1.5 rounded-full text-sky-600 hover:text-sky-900 transition";
       } else {
-        compactBtn.className = "p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition";
-        gridBtn.className = "p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition";
+        compactBtn.className = "p-1.5 rounded-full bg-white text-sky-900 shadow-2xs transition";
+        gridBtn.className = "p-1.5 rounded-full text-sky-600 hover:text-sky-900 transition";
       }
       renderItems();
     }
@@ -1085,7 +1097,6 @@
       renderItems();
     }
 
-  
     function getDiscountPct(item) {
       if (!item.origPrice || item.origPrice <= item.price) return 0;
       return Math.round(((item.origPrice - item.price) / item.origPrice) * 100);
@@ -1171,57 +1182,51 @@
       const initials = item.seller.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
 
       return `
-        <div onclick="openDetailModal(${item.id})" class="group cursor-pointer bg-white rounded-2xl border ${isRestricted || sellerSuspended ? 'border-amber-400 bg-amber-50/20' : 'border-stone-200/90'} overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-700/40 transition-all duration-200 flex flex-col justify-between ${isSold ? 'opacity-70' : ''}">
+        <div onclick="openDetailModal(${item.id})" class="group cursor-pointer bg-white rounded-2xl border ${isRestricted || sellerSuspended ? 'border-yellow-500 bg-yellow-50/30' : 'border-sky-200/80'} overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-sky-400 transition-all duration-200 flex flex-col justify-between ${isSold ? 'opacity-70' : ''}">
           <div>
-            <!-- Visual Area -->
-            <div class="relative h-44 bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex items-center justify-center text-5xl overflow-hidden">
+            <div class="relative h-44 bg-gradient-to-br from-sky-100/80 via-sky-50 to-yellow-100/70 flex items-center justify-center text-5xl overflow-hidden">
               <span class="group-hover:scale-110 transition-transform duration-300 select-none">${item.emoji}</span>
               
-              <!-- Top Left Badges -->
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 max-w-[78%]">
-                <span class="bg-white/95 text-emerald-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs">${item.campus}</span>
-                ${isRestricted ? `<span class="bg-amber-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">⚠ Restricted</span>` : ''}
+                <span class="bg-white/95 text-sky-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs border border-sky-100">${item.campus}</span>
+                ${isRestricted ? `<span class="bg-yellow-500 text-sky-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">⚠ Restricted</span>` : ''}
                 ${sellerSuspended ? `<span class="bg-red-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Account Suspended</span>` : ''}
-                ${isSold ? `<span class="bg-stone-800 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Sold / Swapped</span>` : ''}
-                ${!isBlocked && isSwap ? `<span class="bg-teal-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">Direct Swap</span>` : ''}
-                ${!isBlocked && item.type === 'Flash' ? `<span class="bg-orange-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">⚡ Flash</span>` : ''}
-                ${!isBlocked && item.stock ? `<span class="bg-stone-900/80 text-white text-[10px] font-bold px-2 py-1 rounded-full">${item.stock}</span>` : ''}
+                ${isSold ? `<span class="bg-slate-800 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Sold / Swapped</span>` : ''}
+                ${!isBlocked && isSwap ? `<span class="bg-sky-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">Direct Swap</span>` : ''}
+                ${!isBlocked && item.type === 'Flash' ? `<span class="bg-yellow-400 text-sky-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full">⚡ Flash</span>` : ''}
+                ${!isBlocked && item.stock ? `<span class="bg-sky-950/85 text-yellow-200 text-[10px] font-bold px-2 py-1 rounded-full">${item.stock}</span>` : ''}
               </div>
 
-              <!-- Quick View Pill on Hover -->
-              <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 left-2.5 bg-stone-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 backdrop-blur-xs">
-                <i data-lucide="eye" class="w-3 h-3 text-lime-300"></i> Quick View & Report
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 left-2.5 bg-sky-950/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 backdrop-blur-xs">
+                <i data-lucide="eye" class="w-3 h-3 text-yellow-300"></i> Quick View & Report
               </span>
 
-              <!-- Save Bookmark Button -->
-              <button onclick="event.stopPropagation(); toggleSave(${item.id})" aria-label="Bookmark item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-2xs transition hover:scale-105">
-                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-600'}"></i>
+              <button onclick="event.stopPropagation(); toggleSave(${item.id})" aria-label="Bookmark item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-2xs transition hover:scale-105">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-yellow-400 text-yellow-500' : 'text-sky-700'}"></i>
               </button>
             </div>
 
-            <!-- Card Body -->
             <div class="p-4 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide truncate">${item.category}</span>
-                ${item.qna && item.qna.length ? `<span class="text-[10px] font-bold text-stone-500 flex items-center gap-1 shrink-0"><i data-lucide="message-circle" class="w-3 h-3"></i> ${item.qna.length}</span>` : ''}
+                <span class="text-[11px] font-bold text-sky-700 uppercase tracking-wide truncate">${item.category}</span>
+                ${item.qna && item.qna.length ? `<span class="text-[10px] font-bold text-slate-500 flex items-center gap-1 shrink-0"><i data-lucide="message-circle" class="w-3 h-3"></i> ${item.qna.length}</span>` : ''}
               </div>
-              <h3 class="font-bold text-stone-900 text-sm line-clamp-2 min-h-[2.5rem] group-hover:text-emerald-900 transition">${item.title}</h3>
+              <h3 class="font-bold text-slate-900 text-sm line-clamp-2 min-h-[2.5rem] group-hover:text-sky-800 transition">${item.title}</h3>
 
-              <!-- Price & Discount -->
               <div class="flex items-baseline gap-2 pt-0.5">
-                <span class="text-lg font-extrabold text-stone-900">${item.price === 0 ? (isSwap ? 'Swap Trade' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
-                ${item.origPrice ? `<span class="text-xs text-stone-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
-                ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
+                <span class="text-lg font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Swap Trade' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                ${item.origPrice ? `<span class="text-xs text-slate-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
+                ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
               </div>
 
               <div class="flex items-center justify-between pt-1.5 gap-2">
-                <span class="text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-full truncate">${item.condition}</span>
+                <span class="text-[11px] font-semibold text-sky-900 bg-sky-50 border border-sky-200/70 px-2.5 py-0.5 rounded-full truncate">${item.condition}</span>
                 <button ${isBlocked ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="shrink-0 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition ${
                   isBlocked
-                    ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                    ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                     : isSwap
-                      ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-2xs'
-                      : 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-2xs'
+                      ? 'bg-yellow-400 hover:bg-yellow-300 text-sky-950 shadow-2xs'
+                      : 'bg-sky-600 hover:bg-sky-700 text-white shadow-2xs'
                 }">
                   ${isRestricted ? 'Restricted' : sellerSuspended ? 'Suspended' : isSold ? 'Closed' : (isSwap ? 'Propose Swap' : 'Buy / Offer')}
                 </button>
@@ -1229,14 +1234,13 @@
             </div>
           </div>
 
-          <!-- Seller Footer -->
-          <div class="px-4 py-2.5 bg-[#FAF8F5] border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+          <div class="px-4 py-2.5 bg-sky-50/70 border-t border-sky-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="flex items-center gap-1.5 truncate">
-              <span class="w-6 h-6 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-emerald-900 text-lime-300'} font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</span>
-              <span class="font-semibold text-stone-700 truncate">${item.seller}</span>
+              <span class="w-6 h-6 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-sky-900 text-yellow-300'} font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</span>
+              <span class="font-semibold text-slate-800 truncate">${item.seller}</span>
               ${sellerSuspended
                 ? `<i data-lucide="shield-x" class="w-3.5 h-3.5 text-red-600 shrink-0" title="Account Suspended"></i>`
-                : `<i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" title="Verified UC Webmaster"></i>`}
+                : `<i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-600 shrink-0" title="Verified UC Webmaster"></i>`}
             </div>
             <span class="shrink-0">${item.time} • ${item.views}v</span>
           </div>
@@ -1254,29 +1258,29 @@
       const isBlocked = isSold || isRestricted || sellerSuspended;
 
       return `
-        <div onclick="openDetailModal(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-2xs hover:shadow-md hover:border-emerald-700/40 transition flex items-center gap-3.5 ${isSold ? 'opacity-70' : ''}">
-          <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex items-center justify-center text-3xl shrink-0">
+        <div onclick="openDetailModal(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-sky-200/80 p-3.5 shadow-2xs hover:shadow-md hover:border-sky-400 transition flex items-center gap-3.5 ${isSold ? 'opacity-70' : ''}">
+          <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-sky-100 to-yellow-100 flex items-center justify-center text-3xl shrink-0">
             ${item.emoji}
           </div>
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-950 px-2 py-0.5 rounded-full">${item.campus}</span>
-              <span class="text-[10px] font-semibold text-stone-500">${item.condition}</span>
-              ${isRestricted ? `<span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Restricted</span>` : ''}
-              ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
+              <span class="text-[10px] font-extrabold bg-sky-100 text-sky-950 px-2 py-0.5 rounded-full">${item.campus}</span>
+              <span class="text-[10px] font-semibold text-slate-500">${item.condition}</span>
+              ${isRestricted ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">Restricted</span>` : ''}
+              ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
             </div>
-            <h3 class="font-bold text-stone-900 text-sm truncate">${item.title}</h3>
+            <h3 class="font-bold text-slate-900 text-sm truncate">${item.title}</h3>
             <div class="flex items-center justify-between pt-0.5">
               <div class="flex items-baseline gap-1.5">
-                <span class="text-base font-extrabold text-stone-900">${item.price === 0 ? (isSwap ? 'Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
-                <span class="text-[11px] text-stone-500">• ${item.seller}</span>
+                <span class="text-base font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-500">• ${item.seller}</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="event.stopPropagation(); toggleSave(${item.id})" class="p-1.5 rounded-full hover:bg-stone-100">
-                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-500'}"></i>
+                <button onclick="event.stopPropagation(); toggleSave(${item.id})" class="p-1.5 rounded-full hover:bg-sky-50">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-yellow-400 text-yellow-500' : 'text-sky-600'}"></i>
                 </button>
                 <button ${isBlocked ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="text-xs font-extrabold px-3 py-1 rounded-full ${
-                  isBlocked ? 'bg-stone-200 text-stone-500' : (isSwap ? 'bg-teal-700 text-white' : 'bg-emerald-800 text-white')
+                  isBlocked ? 'bg-slate-200 text-slate-500' : (isSwap ? 'bg-yellow-400 text-sky-950' : 'bg-sky-600 text-white')
                 }">
                   ${isRestricted ? 'Restricted' : sellerSuspended ? 'Suspended' : isSold ? 'Closed' : (isSwap ? 'Swap' : 'Offer')}
                 </button>
@@ -1287,9 +1291,6 @@
       `;
     }
 
-    // =========================================================
-    // 7. ITEM QUICK-VIEW, REPORT & Q&A DETAIL MODAL
-    // =========================================================
     function openDetailModal(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1308,38 +1309,37 @@
 
       const qnaHtml = (item.qna && item.qna.length)
         ? item.qna.map(q => `
-            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/70 space-y-1.5">
+            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200/70 space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold text-stone-800">${q.user}</span>
-                <span class="text-stone-400">${q.time}</span>
+                <span class="font-bold text-slate-800">${q.user}</span>
+                <span class="text-slate-400">${q.time}</span>
               </div>
-              <p class="text-xs text-stone-700 font-medium">Q: ${q.question}</p>
-              ${q.answer ? `<p class="text-xs text-emerald-900 bg-emerald-50 px-2.5 py-1.5 rounded-lg font-semibold">↳ Seller: ${q.answer}</p>` : `<p class="text-[11px] text-stone-400 italic">Awaiting seller reply...</p>`}
+              <p class="text-xs text-slate-700 font-medium">Q: ${q.question}</p>
+              ${q.answer ? `<p class="text-xs text-sky-950 bg-yellow-100/80 px-2.5 py-1.5 rounded-lg font-semibold">↳ Seller: ${q.answer}</p>` : `<p class="text-[11px] text-slate-400 italic">Awaiting seller reply...</p>`}
             </div>
           `).join("")
-        : `<p class="text-xs text-stone-500 bg-stone-50 p-3 rounded-xl text-center">No public questions yet. Ask about condition, edition, or meetup time!</p>`;
+        : `<p class="text-xs text-slate-500 bg-sky-50/60 p-3 rounded-xl text-center">No public questions yet. Ask about condition, edition, or meetup time!</p>`;
 
       document.getElementById("detailModalContent").innerHTML = `
         <div class="p-6 space-y-5">
-          <!-- Top Bar -->
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="bg-emerald-900 text-lime-300 text-xs font-extrabold px-3 py-1 rounded-full">${item.campus}</span>
-              <span class="text-xs font-bold text-stone-500">${item.category}</span>
+              <span class="bg-sky-900 text-yellow-300 text-xs font-extrabold px-3 py-1 rounded-full">${item.campus}</span>
+              <span class="text-xs font-bold text-slate-500">${item.category}</span>
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="openReportModal(${item.id})" class="px-2.5 py-1.5 rounded-full text-xs font-bold text-red-600 hover:bg-red-50 border border-red-200 flex items-center gap-1 transition" title="Report this listing to Admin">
                 <i data-lucide="flag" class="w-3.5 h-3.5"></i> Report
               </button>
-              <button onclick="closeModal('detailModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+              <button onclick="closeModal('detailModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
             </div>
           </div>
 
           ${isRestricted ? `
-            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-center gap-2">
-              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <div class="p-3 rounded-2xl bg-yellow-50 border border-yellow-400 text-xs text-sky-950 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-yellow-600 shrink-0"></i>
               <span><strong>Moderator Notice:</strong> This listing is currently restricted under review (${item.restrictReason || 'Pending verification'}).</span>
             </div>
           ` : ''}
@@ -1351,76 +1351,71 @@
             </div>
           ` : ''}
 
-          <!-- Hero Split -->
           <div class="grid grid-cols-1 sm:grid-cols-5 gap-5">
-            <div class="sm:col-span-2 h-48 sm:h-auto rounded-2xl bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex flex-col items-center justify-center p-4 relative">
+            <div class="sm:col-span-2 h-48 sm:h-auto rounded-2xl bg-gradient-to-br from-sky-100 to-yellow-100 flex flex-col items-center justify-center p-4 relative">
               <span class="text-6xl">${item.emoji}</span>
-              <span class="mt-3 text-[11px] font-bold text-stone-600 bg-white/80 px-3 py-1 rounded-full">${item.condition}</span>
+              <span class="mt-3 text-[11px] font-bold text-sky-950 bg-white/90 px-3 py-1 rounded-full">${item.condition}</span>
             </div>
 
             <div class="sm:col-span-3 space-y-3">
-              <h2 class="text-xl font-extrabold text-stone-900 leading-snug">${item.title}</h2>
+              <h2 class="text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h2>
               
               <div class="flex items-baseline gap-2.5">
-                <span class="text-2xl font-extrabold text-emerald-950">${item.price === 0 ? (isSwap ? 'Direct Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
-                ${item.origPrice ? `<span class="text-sm text-stone-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
-                ${discount > 0 ? `<span class="text-xs font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">${discount}% OFF</span>` : ''}
+                <span class="text-2xl font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Direct Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                ${item.origPrice ? `<span class="text-sm text-slate-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
+                ${discount > 0 ? `<span class="text-xs font-extrabold bg-yellow-300 text-sky-950 px-2 py-0.5 rounded-full">${discount}% OFF</span>` : ''}
               </div>
 
               ${item.swapFor ? `
-                <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-950">
                   <span class="font-extrabold">Looking to Swap For:</span> ${item.swapFor}
                 </div>
               ` : ''}
 
-              <p class="text-sm text-stone-600 leading-relaxed">${item.description || 'Verified student listing on UC ThriftHub.'}</p>
+              <p class="text-sm text-slate-600 leading-relaxed">${item.description || 'Verified student listing on UC ThriftHub.'}</p>
 
-              <!-- Verified Meetup Spot Pill -->
-              <div class="flex items-center gap-2 text-xs font-bold text-stone-700 bg-stone-100 px-3 py-2 rounded-xl">
-                <i data-lucide="map-pin" class="w-4 h-4 text-orange-600 shrink-0"></i>
-                <span>Verified Meetup Spot: <strong class="text-stone-900">${item.meetupSpot || 'Sanciangko Lobby'}</strong></span>
+              <div class="flex items-center gap-2 text-xs font-bold text-sky-950 bg-sky-100/80 px-3 py-2 rounded-xl">
+                <i data-lucide="map-pin" class="w-4 h-4 text-sky-600 shrink-0"></i>
+                <span>Verified Meetup Spot: <strong>${item.meetupSpot || 'Sanciangko Lobby'}</strong></span>
               </div>
 
-              <!-- Seller Trust Card -->
-              <div class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+              <div class="flex items-center justify-between p-3 rounded-2xl border border-sky-200 bg-sky-50/50">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-emerald-900 text-lime-300'} font-extrabold text-xs flex items-center justify-center">${initials}</div>
+                  <div class="w-9 h-9 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-sky-900 text-yellow-300'} font-extrabold text-xs flex items-center justify-center">${initials}</div>
                   <div>
-                    <div class="text-xs font-extrabold text-stone-900 flex items-center gap-1">
+                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1">
                       ${item.seller}
-                      <i data-lucide="${sellerSuspended ? 'shield-x' : 'badge-check'}" class="w-3.5 h-3.5 ${sellerSuspended ? 'text-red-600' : 'text-emerald-600'}"></i>
+                      <i data-lucide="${sellerSuspended ? 'shield-x' : 'badge-check'}" class="w-3.5 h-3.5 ${sellerSuspended ? 'text-red-600' : 'text-sky-600'}"></i>
                     </div>
-                    <div class="text-[11px] text-stone-500">${item.sellerDept || 'Verified UC Webmaster'}</div>
+                    <div class="text-[11px] text-slate-500">${item.sellerDept || 'Verified UC Webmaster'}</div>
                   </div>
                 </div>
                 <div class="text-right">
-                  <div class="text-xs font-extrabold text-amber-600">★ ${item.rating || '4.9'}</div>
-                  <div class="text-[10px] text-stone-400">Student Rating</div>
+                  <div class="text-xs font-extrabold text-yellow-600">★ ${item.rating || '4.9'}</div>
+                  <div class="text-[10px] text-slate-400">Student Rating</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Action Buttons -->
           <div class="flex gap-2.5 pt-1">
-            <button ${isBlocked ? 'disabled' : ''} onclick="closeModal('detailModal'); openActionModal(${item.id})" class="flex-1 py-3 rounded-xl font-extrabold text-sm text-white transition shadow-sm ${
-              isBlocked ? 'bg-stone-300 cursor-not-allowed' : (isSwap ? 'bg-teal-700 hover:bg-teal-800' : 'bg-emerald-800 hover:bg-emerald-900')
+            <button ${isBlocked ? 'disabled' : ''} onclick="closeModal('detailModal'); openActionModal(${item.id})" class="flex-1 py-3 rounded-xl font-extrabold text-sm transition shadow-sm ${
+              isBlocked ? 'bg-slate-300 text-slate-600 cursor-not-allowed' : (isSwap ? 'bg-yellow-400 hover:bg-yellow-300 text-sky-950' : 'bg-sky-600 hover:bg-sky-700 text-white')
             }">
               ${isRestricted ? 'Restricted by Moderator' : sellerSuspended ? 'Seller Suspended' : isSold ? 'Item Closed' : (isSwap ? 'Propose Campus Swap' : 'Buy or Make Student Offer')}
             </button>
-            <button onclick="toggleSave(${item.id}); openDetailModal(${item.id})" class="px-4 py-3 rounded-xl border border-stone-200 hover:bg-stone-50 font-bold text-xs flex items-center gap-1.5">
-              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-600'}"></i>
+            <button onclick="toggleSave(${item.id}); openDetailModal(${item.id})" class="px-4 py-3 rounded-xl border border-sky-200 hover:bg-sky-50 font-bold text-xs flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-yellow-400 text-yellow-500' : 'text-sky-600'}"></i>
               <span>${isSaved ? 'Saved' : 'Save'}</span>
             </button>
           </div>
 
-          <!-- Public Q&A Thread -->
-          <div class="border-t border-stone-200 pt-4 space-y-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Public Student Q&A (${(item.qna || []).length})</h4>
+          <div class="border-t border-sky-100 pt-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Public Student Q&A (${(item.qna || []).length})</h4>
             <div class="space-y-2 max-h-44 overflow-y-auto">${qnaHtml}</div>
             <form onsubmit="submitQuestion(event, ${item.id})" class="flex gap-2">
-              <input id="qnaInput-${item.id}" required placeholder="Ask seller about edition, size, or availability..." class="flex-1 px-3.5 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-              <button type="submit" class="bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Ask</button>
+              <input id="qnaInput-${item.id}" required placeholder="Ask seller about edition, size, or availability..." class="flex-1 px-3.5 py-2 text-xs border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="submit" class="bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Ask</button>
             </form>
           </div>
         </div>
@@ -1450,7 +1445,6 @@
       showToast("Question posted to seller's listing!");
     }
 
-  
     function openReportModal(itemId) {
       const item = items.find(i => i.id === itemId);
       if (!item) return;
@@ -1491,7 +1485,6 @@
       showToast("Report logged! Viewable in Admin / Moderator Console.");
     }
 
-
     function openActionModal(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1503,8 +1496,8 @@
         <div class="flex items-center gap-3">
           <span class="text-2xl">${item.emoji}</span>
           <div>
-            <div class="font-bold text-stone-900 text-xs sm:text-sm">${item.title}</div>
-            <div class="text-[11px] text-stone-500">Seller: <strong>${item.seller}</strong> • ${item.campus}</div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.title}</div>
+            <div class="text-[11px] text-slate-500">Seller: <strong>${item.seller}</strong> • ${item.campus}</div>
           </div>
         </div>
       `;
@@ -1539,12 +1532,12 @@
       const wrapper = document.getElementById("counterPriceWrapper");
 
       if (mode === "listed") {
-        listedBtn.className = "py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 text-xs font-extrabold transition";
-        counterBtn.className = "py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition";
+        listedBtn.className = "py-2 px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-950 text-xs font-extrabold transition";
+        counterBtn.className = "py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:border-sky-600 transition";
         wrapper.classList.add("hidden");
       } else {
-        counterBtn.className = "py-2 px-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-950 text-xs font-extrabold transition";
-        listedBtn.className = "py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition";
+        counterBtn.className = "py-2 px-3 rounded-xl border-2 border-yellow-400 bg-yellow-50 text-sky-950 text-xs font-extrabold transition";
+        listedBtn.className = "py-2 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:border-sky-600 transition";
         wrapper.classList.remove("hidden");
       }
     }
@@ -1590,7 +1583,6 @@
 
       messages.unshift(newThread);
 
-      // Also log into Admin Campus Transactions Monitor
       transactions.unshift({
         id: "TXN-" + Math.floor(1000 + Math.random() * 9000),
         itemTitle: item.title,
@@ -1630,15 +1622,14 @@
       }, 3500);
     }
 
-
     function setAdminTab(tab) {
       activeAdminTab = tab;
       document.querySelectorAll(".admin-tab").forEach(btn => {
-        btn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-stone-900 flex items-center gap-1.5 shrink-0";
+        btn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0";
       });
       const activeBtn = document.getElementById(`adminTab-${tab}`);
       if (activeBtn) {
-        activeBtn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-emerald-950 border-t border-x border-stone-200 flex items-center gap-1.5 shrink-0";
+        activeBtn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0";
       }
       renderAdminModal();
     }
@@ -1653,47 +1644,46 @@
 
       const body = document.getElementById("adminModalBody");
 
-      // TAB 1: MANAGE ACCOUNTS -> SUSPEND / REJECT ACCOUNT
       if (activeAdminTab === "accounts") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
             <div>
-              <h4 class="text-sm font-extrabold text-stone-900">Student Account Governance</h4>
-              <p class="text-xs text-stone-500">Verify UC Webmasters, reject invalid IDs, or suspend accounts violating campus rules.</p>
+              <h4 class="text-sm font-extrabold text-sky-950">Student Account Governance</h4>
+              <p class="text-xs text-slate-500">Verify UC Webmasters, reject invalid IDs, or suspend accounts violating campus rules.</p>
             </div>
-            <span class="text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
-              Use Case: Manage Accounts → Suspend / Reject Account
+            <span class="text-[11px] font-bold bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              Manage Accounts → Suspend / Reject
             </span>
           </div>
 
           <div class="space-y-2.5">
             ${accounts.map(acc => {
               const statusBadge = acc.status === "Verified"
-                ? "bg-emerald-100 text-emerald-900"
+                ? "bg-sky-100 text-sky-900"
                 : acc.status === "Pending Verification"
-                  ? "bg-amber-100 text-amber-900"
+                  ? "bg-yellow-200 text-sky-950"
                   : "bg-red-100 text-red-800";
 
               return `
-                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="bg-white p-4 rounded-2xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="space-y-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-sm font-extrabold text-stone-900">${acc.name}</span>
+                      <span class="text-sm font-extrabold text-slate-900">${acc.name}</span>
                       <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${statusBadge}">${acc.status}</span>
-                      <span class="text-[11px] font-semibold text-stone-500">${acc.campus} • ${acc.dept}</span>
+                      <span class="text-[11px] font-semibold text-slate-500">${acc.campus} • ${acc.dept}</span>
                     </div>
-                    <div class="text-xs text-stone-500">UC Email: <strong class="text-stone-700">${acc.studentId}</strong> • Strikes: <strong>${acc.strikes}</strong></div>
+                    <div class="text-xs text-slate-500">UC Email: <strong class="text-slate-700">${acc.studentId}</strong> • Strikes: <strong>${acc.strikes}</strong></div>
                     ${acc.reason ? `<div class="text-[11px] font-semibold text-red-700 bg-red-50 px-2.5 py-1 rounded-lg inline-block">Note: ${acc.reason}</div>` : ''}
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                     ${acc.status !== "Verified" ? `
-                      <button onclick="updateAccountStatus('${acc.id}', 'Verified', '')" class="text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl transition">
+                      <button onclick="updateAccountStatus('${acc.id}', 'Verified', '')" class="text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-xl transition">
                         Approve / Restore
                       </button>
                     ` : ''}
                     ${acc.status === "Pending Verification" ? `
-                      <button onclick="promptAccountAction('${acc.id}', 'Rejected')" class="text-xs font-bold bg-stone-800 hover:bg-stone-900 text-white px-3 py-1.5 rounded-xl transition">
+                      <button onclick="promptAccountAction('${acc.id}', 'Rejected')" class="text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl transition">
                         Reject Account
                       </button>
                     ` : ''}
@@ -1710,58 +1700,56 @@
         `;
       }
 
-      // TAB 2: MANAGE LISTINGS & REPORTS -> VIEW REPORTED LISTINGS / REMOVE & RESTRICT LISTING
       if (activeAdminTab === "listings") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
             <div>
-              <h4 class="text-sm font-extrabold text-stone-900">Reported Listings Queue («includes»)</h4>
-              <p class="text-xs text-stone-500">Review student-reported listings and restrict or permanently remove policy violations («extends»).</p>
+              <h4 class="text-sm font-extrabold text-sky-950">Reported Listings Queue</h4>
+              <p class="text-xs text-slate-500">Review student-reported listings and restrict or permanently remove policy violations.</p>
             </div>
             <span class="text-[11px] font-bold bg-red-50 text-red-800 border border-red-200 px-3 py-1 rounded-full self-start sm:self-auto">
               ${openReportsCount} Open Report${openReportsCount === 1 ? '' : 's'}
             </span>
           </div>
 
-          <!-- Reported Listings Section -->
           <div class="space-y-2.5">
-            <h5 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">View Reported Listings</h5>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">View Reported Listings</h5>
             ${reports.length === 0
-              ? `<p class="text-xs text-stone-500 bg-white p-6 rounded-2xl border border-stone-200 text-center">No reported listings in the queue.</p>`
+              ? `<p class="text-xs text-slate-500 bg-white p-6 rounded-2xl border border-sky-200 text-center">No reported listings in the queue.</p>`
               : reports.map(rep => {
                   const targetItem = items.find(i => i.id === rep.itemId);
                   const currentItemStatus = targetItem ? targetItem.status : "Removed";
 
                   return `
-                    <div class="bg-white p-4 rounded-2xl border ${rep.status === 'Open' ? 'border-red-300' : 'border-stone-200'} space-y-2.5">
+                    <div class="bg-white p-4 rounded-2xl border ${rep.status === 'Open' ? 'border-red-300' : 'border-sky-200'} space-y-2.5">
                       <div class="flex items-start justify-between gap-2">
                         <div>
                           <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[10px] font-extrabold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">${rep.id}</span>
-                            <span class="text-sm font-extrabold text-stone-900">${rep.itemTitle}</span>
-                            <span class="text-[11px] font-bold text-stone-500">(${rep.campus})</span>
+                            <span class="text-sm font-extrabold text-slate-900">${rep.itemTitle}</span>
+                            <span class="text-[11px] font-bold text-slate-500">(${rep.campus})</span>
                           </div>
-                          <div class="text-xs text-stone-600 mt-0.5">Seller: <strong>${rep.seller}</strong> • Reported by: <strong>${rep.reportedBy}</strong> (${rep.time})</div>
+                          <div class="text-xs text-slate-600 mt-0.5">Seller: <strong>${rep.seller}</strong> • Reported by: <strong>${rep.reportedBy}</strong> (${rep.time})</div>
                         </div>
-                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${rep.status === 'Open' ? 'bg-red-600 text-white' : 'bg-stone-200 text-stone-700'}">
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${rep.status === 'Open' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'}">
                           Report: ${rep.status}
                         </span>
                       </div>
 
                       <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200/70 text-xs text-red-950">
-                        <strong>Reason:</strong> ${rep.reason} — <span class="text-stone-700">${rep.notes}</span>
+                        <strong>Reason:</strong> ${rep.reason} — <span class="text-slate-700">${rep.notes}</span>
                       </div>
 
                       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <span class="text-[11px] font-bold text-stone-500">Listing State: <strong class="text-stone-900">${currentItemStatus}</strong></span>
+                        <span class="text-[11px] font-bold text-slate-500">Listing State: <strong class="text-slate-900">${currentItemStatus}</strong></span>
                         <div class="flex flex-wrap gap-1.5">
-                          <button onclick="moderateListing(${rep.itemId}, 'Restricted', '${rep.id}')" class="text-xs font-bold bg-amber-500 hover:bg-amber-600 text-stone-950 px-3 py-1.5 rounded-xl transition">
+                          <button onclick="moderateListing(${rep.itemId}, 'Restricted', '${rep.id}')" class="text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-sky-950 px-3 py-1.5 rounded-xl transition">
                             Restrict Listing
                           </button>
                           <button onclick="moderateListing(${rep.itemId}, 'Removed', '${rep.id}')" class="text-xs font-bold bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-xl transition">
                             Remove Listing
                           </button>
-                          <button onclick="dismissReport('${rep.id}', ${rep.itemId})" class="text-xs font-bold bg-stone-200 hover:bg-stone-300 text-stone-800 px-3 py-1.5 rounded-xl transition">
+                          <button onclick="dismissReport('${rep.id}', ${rep.itemId})" class="text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 px-3 py-1.5 rounded-xl transition">
                             Dismiss / Restore
                           </button>
                         </div>
@@ -1771,25 +1759,24 @@
                 }).join("")}
           </div>
 
-          <!-- Direct Listing Moderation Control -->
           <div class="space-y-2 pt-2">
-            <h5 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">All Marketplace Listings (Direct Restrict / Remove)</h5>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">All Marketplace Listings (Direct Restrict / Remove)</h5>
             <div class="space-y-2 max-h-60 overflow-y-auto">
               ${items.map(item => `
-                <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between gap-2">
+                <div class="bg-white p-3 rounded-xl border border-sky-200 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <span class="text-xl">${item.emoji}</span>
                     <div class="min-w-0">
-                      <div class="text-xs font-extrabold text-stone-900 truncate">${item.title}</div>
-                      <div class="text-[11px] text-stone-500">${item.seller} • ${item.campus} • Status: <strong>${item.status}</strong></div>
+                      <div class="text-xs font-extrabold text-slate-900 truncate">${item.title}</div>
+                      <div class="text-[11px] text-slate-500">${item.seller} • ${item.campus} • Status: <strong>${item.status}</strong></div>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${item.status !== 'Active' ? `
-                      <button onclick="moderateListing(${item.id}, 'Active', null)" class="text-[11px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg">Restore</button>
+                      <button onclick="moderateListing(${item.id}, 'Active', null)" class="text-[11px] font-bold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg">Restore</button>
                     ` : ''}
                     ${item.status !== 'Restricted' ? `
-                      <button onclick="moderateListing(${item.id}, 'Restricted', null)" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">Restrict</button>
+                      <button onclick="moderateListing(${item.id}, 'Restricted', null)" class="text-[11px] font-bold bg-yellow-200 text-sky-950 px-2.5 py-1 rounded-lg">Restrict</button>
                     ` : ''}
                     ${item.status !== 'Removed' ? `
                       <button onclick="moderateListing(${item.id}, 'Removed', null)" class="text-[11px] font-bold bg-red-100 text-red-800 px-2.5 py-1 rounded-lg">Remove</button>
@@ -1802,33 +1789,32 @@
         `;
       }
 
-      // TAB 3: MONITOR CAMPUS TRANSACTIONS -> FLAG SUSPICIOUS ACTIVITY
       if (activeAdminTab === "transactions") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-stone-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
             <div>
-              <h4 class="text-sm font-extrabold text-stone-900">Campus Transaction & Meetup Audit Log</h4>
-              <p class="text-xs text-stone-500">Monitor peer-to-peer offers and flag suspicious pricing or off-campus meetups («extends»).</p>
+              <h4 class="text-sm font-extrabold text-sky-950">Campus Transaction & Meetup Audit Log</h4>
+              <p class="text-xs text-slate-500">Monitor peer-to-peer offers and flag suspicious pricing or off-campus meetups.</p>
             </div>
-            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full self-start sm:self-auto">
+            <span class="text-[11px] font-bold bg-yellow-200 text-sky-950 border border-yellow-300 px-3 py-1 rounded-full self-start sm:self-auto">
               ${flaggedTxnCount} Flagged Transaction${flaggedTxnCount === 1 ? '' : 's'}
             </span>
           </div>
 
           <div class="space-y-2.5">
             ${transactions.map(txn => `
-              <div class="bg-white p-4 rounded-2xl border ${txn.flagged ? 'border-red-400 bg-red-50/30' : 'border-stone-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="bg-white p-4 rounded-2xl border ${txn.flagged ? 'border-red-400 bg-red-50/30' : 'border-sky-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[10px] font-extrabold bg-stone-900 text-white px-2 py-0.5 rounded-full">${txn.id}</span>
-                    <span class="text-sm font-extrabold text-stone-900">${txn.itemTitle}</span>
-                    <span class="text-xs font-extrabold text-emerald-800">${txn.amount}</span>
+                    <span class="text-[10px] font-extrabold bg-sky-950 text-yellow-300 px-2 py-0.5 rounded-full">${txn.id}</span>
+                    <span class="text-sm font-extrabold text-slate-900">${txn.itemTitle}</span>
+                    <span class="text-xs font-extrabold text-sky-700">${txn.amount}</span>
                     ${txn.flagged ? `<span class="text-[10px] font-extrabold bg-red-600 text-white px-2.5 py-0.5 rounded-full uppercase">🚩 Suspicious Activity</span>` : ''}
                   </div>
-                  <div class="text-xs text-stone-600">
+                  <div class="text-xs text-slate-600">
                     Buyer: <strong>${txn.buyer}</strong> → Seller: <strong>${txn.seller}</strong> (${txn.campus})
                   </div>
-                  <div class="text-[11px] text-stone-500">
+                  <div class="text-[11px] text-slate-500">
                     Meetup: <strong>${txn.meetupSpot}</strong> • Status: <strong>${txn.status}</strong> • ${txn.time}
                   </div>
                   ${txn.flagged && txn.flagReason ? `
@@ -1841,8 +1827,8 @@
                 <div class="shrink-0">
                   <button onclick="toggleFlagTransaction('${txn.id}')" class="text-xs font-extrabold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${
                     txn.flagged
-                      ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
-                      : 'bg-amber-500 hover:bg-amber-600 text-stone-950'
+                      ? 'bg-sky-600 hover:bg-sky-700 text-white'
+                      : 'bg-yellow-400 hover:bg-yellow-300 text-sky-950'
                   }">
                     <i data-lucide="${txn.flagged ? 'check-circle' : 'flag'}" class="w-3.5 h-3.5"></i>
                     <span>${txn.flagged ? 'Clear Flag' : 'Flag Suspicious Activity'}</span>
@@ -1933,30 +1919,29 @@
       renderAdminModal();
     }
 
-
     function renderInboxModal() {
       const container = document.getElementById("inboxContainer");
       if (messages.length === 0) {
-        container.innerHTML = `<p class="text-sm text-stone-500 text-center py-8">No active offers or meetup requests yet.</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">No active offers or meetup requests yet.</p>`;
         return;
       }
 
       container.innerHTML = messages.map(m => {
         const statusColor = m.status === "Meetup Scheduled" || m.status === "Accepted"
-          ? "bg-emerald-100 text-emerald-900"
-          : "bg-amber-100 text-amber-900";
+          ? "bg-sky-100 text-sky-900"
+          : "bg-yellow-200 text-sky-950";
 
         return `
-          <div class="rounded-2xl border border-stone-200 p-4 space-y-3 bg-[#FAF8F5]">
+          <div class="rounded-2xl border border-sky-200 p-4 space-y-3 bg-sky-50/60">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold text-stone-900">${m.itemTitle}</div>
-                <div class="text-[11px] text-stone-500">With <strong>${m.counterparty}</strong> • ${m.offerAmount}</div>
+                <div class="text-xs font-extrabold text-slate-900">${m.itemTitle}</div>
+                <div class="text-[11px] text-slate-500">With <strong>${m.counterparty}</strong> • ${m.offerAmount}</div>
               </div>
               <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${statusColor}">${m.status}</span>
             </div>
 
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-stone-600 bg-white px-3 py-1.5 rounded-xl border border-stone-200/70">
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-sky-950 bg-white px-3 py-1.5 rounded-xl border border-sky-200/70">
               <span>📍 ${m.meetupSpot}</span>
               <span>•</span>
               <span>🕒 ${m.meetupTime}</span>
@@ -1964,7 +1949,7 @@
 
             <div class="space-y-1.5 max-h-36 overflow-y-auto">
               ${m.thread.map(msg => `
-                <div class="text-xs p-2.5 rounded-xl ${msg.sender === 'You' ? 'bg-emerald-900 text-white ml-6' : 'bg-white border border-stone-200 text-stone-800 mr-6'}">
+                <div class="text-xs p-2.5 rounded-xl ${msg.sender === 'You' ? 'bg-sky-700 text-white ml-6' : 'bg-white border border-sky-200 text-slate-800 mr-6'}">
                   <div class="flex justify-between text-[10px] opacity-75 mb-0.5 font-bold">
                     <span>${msg.sender}</span>
                     <span>${msg.time}</span>
@@ -1975,8 +1960,8 @@
             </div>
 
             <form onsubmit="sendInboxReply(event, ${m.id})" class="flex gap-2">
-              <input id="replyInput-${m.id}" required placeholder="Send quick meetup reply..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-              <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">Send</button>
+              <input id="replyInput-${m.id}" required placeholder="Send quick meetup reply..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">Send</button>
             </form>
           </div>
         `;
@@ -1997,7 +1982,6 @@
       }
     }
 
-  
     function renderMyHubModal() {
       const container = document.getElementById("myHubContainer");
       const userName = currentUser ? currentUser.name : "Webmaster Student";
@@ -2008,42 +1992,42 @@
 
       container.innerHTML = `
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-center">
-            <div class="text-lg font-extrabold text-emerald-950">${myListings.length}</div>
-            <div class="text-[11px] font-bold text-emerald-800">My Listings</div>
+          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+            <div class="text-lg font-extrabold text-sky-950">${myListings.length}</div>
+            <div class="text-[11px] font-bold text-sky-800">My Listings</div>
           </div>
-          <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200/70 text-center">
-            <div class="text-lg font-extrabold text-orange-950">${savedIds.size}</div>
-            <div class="text-[11px] font-bold text-orange-800">Saved Items</div>
+          <div class="p-3 rounded-2xl bg-yellow-100 border border-yellow-300 text-center">
+            <div class="text-lg font-extrabold text-sky-950">${savedIds.size}</div>
+            <div class="text-[11px] font-bold text-sky-900">Saved Items</div>
           </div>
-          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200 text-center">
-            <div class="text-lg font-extrabold text-stone-900">${messages.length}</div>
-            <div class="text-[11px] font-bold text-stone-600">Active Offers</div>
+          <div class="p-3 rounded-2xl bg-sky-100/70 border border-sky-200 text-center">
+            <div class="text-lg font-extrabold text-sky-950">${messages.length}</div>
+            <div class="text-[11px] font-bold text-sky-800">Active Offers</div>
           </div>
         </div>
 
         <div class="flex items-center justify-between pt-2">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Your Posted Listings</h4>
-          <button onclick="closeModal('myHubModal'); openPostModal()" class="text-xs font-extrabold text-emerald-800 hover:underline">+ Post New</button>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Your Posted Listings</h4>
+          <button onclick="closeModal('myHubModal'); openPostModal()" class="text-xs font-extrabold text-sky-700 hover:underline">+ Post New</button>
         </div>
 
         ${myListings.length === 0
-          ? `<div class="text-center py-8 bg-[#FAF8F5] rounded-2xl border border-stone-200/80 space-y-2">
-              <p class="text-xs font-bold text-stone-600">You haven't posted any campus listings yet.</p>
-              <button onclick="closeModal('myHubModal'); openPostModal()" class="bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-full">Create First Listing</button>
+          ? `<div class="text-center py-8 bg-sky-50/60 rounded-2xl border border-sky-200/80 space-y-2">
+              <p class="text-xs font-bold text-slate-600">You haven't posted any campus listings yet.</p>
+              <button onclick="closeModal('myHubModal'); openPostModal()" class="bg-sky-600 text-white text-xs font-bold px-4 py-2 rounded-full">Create First Listing</button>
             </div>`
           : `<div class="space-y-2.5">
               ${myListings.map(item => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-stone-200 bg-white">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-sky-200 bg-white">
                   <div class="flex items-center gap-3 min-w-0">
                     <span class="text-2xl">${item.emoji}</span>
                     <div class="min-w-0">
-                      <div class="text-xs font-extrabold text-stone-900 truncate">${item.title}</div>
-                      <div class="text-[11px] text-stone-500">${item.campus} • ${item.price === 0 ? item.type : '₱' + item.price} • <strong class="${item.status === 'Sold' ? 'text-orange-600' : 'text-emerald-700'}">${item.status || 'Active'}</strong></div>
+                      <div class="text-xs font-extrabold text-slate-900 truncate">${item.title}</div>
+                      <div class="text-[11px] text-slate-500">${item.campus} • ${item.price === 0 ? item.type : '₱' + item.price} • <strong class="${item.status === 'Sold' ? 'text-yellow-600' : 'text-sky-700'}">${item.status || 'Active'}</strong></div>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="toggleItemSoldStatus(${item.id})" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 transition">
+                    <button onclick="toggleItemSoldStatus(${item.id})" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-sky-200 hover:bg-sky-50 transition">
                       ${item.status === 'Sold' ? 'Relist' : 'Mark Sold'}
                     </button>
                     <button onclick="deleteMyListing(${item.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition" title="Delete Listing">
@@ -2081,13 +2065,12 @@
       showToast("Listing removed from UC ThriftHub");
     }
 
-
     function openPostModal() {
       const picker = document.getElementById("emojiPicker");
       const currentEmoji = document.getElementById("newEmoji").value || "📘";
       picker.innerHTML = emojiChoices.map(em => `
         <button type="button" onclick="selectPostEmoji('${em}')" class="w-9 h-9 rounded-xl text-lg flex items-center justify-center border transition ${
-          em === currentEmoji ? 'border-emerald-700 bg-emerald-50 scale-105' : 'border-stone-200 bg-white hover:bg-stone-50'
+          em === currentEmoji ? 'border-sky-600 bg-sky-50 scale-105' : 'border-sky-200 bg-white hover:bg-sky-50'
         }">${em}</button>
       `).join("");
       autoFillMeetupSpot();
@@ -2175,7 +2158,6 @@
       showToast("Listing published to UC ThriftHub!");
     }
 
-
     function toggleSave(id) {
       if (savedIds.has(id)) {
         savedIds.delete(id);
@@ -2216,21 +2198,21 @@
       const container = document.getElementById("savedListContainer");
       const savedItems = getVisibleItems().filter(i => savedIds.has(i.id));
       if (savedItems.length === 0) {
-        container.innerHTML = `<p class="text-sm text-stone-500 text-center py-6">No saved items yet. Click the bookmark icon on any listing!</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No saved items yet. Click the bookmark icon on any listing!</p>`;
         return;
       }
       container.innerHTML = savedItems.map(i => `
-        <div class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+        <div class="flex items-center justify-between p-3 rounded-2xl border border-sky-200 bg-sky-50/60">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="text-2xl">${i.emoji}</span>
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-stone-900 truncate">${i.title}</div>
-              <div class="text-[11px] text-stone-500">${i.campus} • ${i.price === 0 ? i.type : '₱' + i.price.toLocaleString()}</div>
+              <div class="text-xs font-extrabold text-slate-900 truncate">${i.title}</div>
+              <div class="text-[11px] text-slate-500">${i.campus} • ${i.price === 0 ? i.type : '₱' + i.price.toLocaleString()}</div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="closeModal('savedModal'); openDetailModal(${i.id})" class="text-xs font-bold text-emerald-800 hover:underline">View</button>
-            <button onclick="toggleSave(${i.id})" class="text-xs font-bold text-orange-600 hover:underline">Remove</button>
+            <button onclick="closeModal('savedModal'); openDetailModal(${i.id})" class="text-xs font-bold text-sky-700 hover:underline">View</button>
+            <button onclick="toggleSave(${i.id})" class="text-xs font-bold text-red-600 hover:underline">Remove</button>
           </div>
         </div>
       `).join("");
@@ -2274,10 +2256,10 @@
       const label = document.getElementById("authBtnLabel");
       if (currentUser) {
         label.textContent = currentUser.name.split(" ")[0];
-        btn.classList.replace("bg-stone-900", "bg-emerald-900");
+        btn.classList.replace("bg-sky-950", "bg-sky-700");
       } else {
         label.textContent = "Sign In";
-        btn.classList.replace("bg-emerald-900", "bg-stone-900");
+        btn.classList.replace("bg-sky-700", "bg-sky-950");
       }
     }
 
@@ -2291,7 +2273,13 @@
       if (id === "savedModal") renderSavedModal();
       if (id === "inboxModal") renderInboxModal();
       if (id === "myHubModal") renderMyHubModal();
-      if (id === "adminModal") renderAdminModal();
+      if (id === "adminModal") {
+        if (!isAdminUnlocked) {
+          openAdminConsole();
+          return;
+        }
+        renderAdminModal();
+      }
       document.getElementById(id).classList.remove("hidden");
       lucide.createIcons();
     }
@@ -2325,7 +2313,6 @@
       }
     });
 
-    // INITIALIZE APP
     loadState();
     updateAuthUI();
     updateBadges();
