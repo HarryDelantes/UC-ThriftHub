@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>UC ThriftHub: Development of a Web-Based Preloved Marketplace System and Trading for Affordable Student Essentials at University of Cebu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeSlideUp {
@@ -20,17 +24,17 @@
 </head>
 <body class="bg-sky-50/60 text-slate-900 min-h-screen flex flex-col selection:bg-sky-700 selection:text-yellow-300">
 
-  <header class="sticky top-0 z-40 bg-sky-50/90 backdrop-blur-md border-b border-sky-200/80 transition-all">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-900 to-sky-600 text-yellow-300 font-extrabold text-base flex items-center justify-center shadow-sm tracking-tighter group-hover:scale-105 transition">
+  <header class="sticky top-0 z-40 bg-sky-50/95 backdrop-blur-md border-b border-sky-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0 order-1">
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-sky-900 to-sky-600 text-yellow-300 font-extrabold text-sm sm:text-base flex items-center justify-center shadow-sm tracking-tighter group-hover:scale-105 transition">
             TH
           </div>
-          <span class="font-extrabold text-xl tracking-tight text-sky-950">UC Thrift<span class="text-yellow-500">Hub.</span></span>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-sky-950">UC Thrift<span class="text-yellow-500">Hub.</span></span>
         </a>
 
-        <div class="relative hidden md:block">
+        <div class="relative hidden lg:block">
           <select id="navCampusSelect" onchange="syncCampusFilter(this.value)" aria-label="Filter by UC Campus" class="appearance-none text-xs font-bold bg-sky-100/80 hover:bg-sky-200/70 text-sky-950 rounded-full pl-3.5 pr-8 py-2 border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer transition">
             <option value="All">All UC Campuses</option>
             <option value="UC Main">UC Main</option>
@@ -46,158 +50,158 @@
         </div>
       </div>
 
-      <div class="flex-1 max-w-md relative">
+      <div class="w-full sm:flex-1 sm:max-w-md relative order-3 sm:order-2">
         <i data-lucide="search" class="w-4 h-4 text-sky-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="searchInput" type="text" oninput="renderItems()" placeholder="Search thrifted items, books, calculators..." class="w-full pl-9 pr-14 py-2 text-sm bg-white/95 border border-sky-200 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white shadow-2xs transition" />
+        <input id="searchInput" type="text" oninput="renderItems()" placeholder="Search thrifted items, books, calculators..." class="w-full pl-9 pr-4 lg:pr-14 py-2 text-xs sm:text-sm bg-white/95 border border-sky-200 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white shadow-2xs transition" />
         <kbd class="hidden lg:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-sky-600 bg-sky-100 border border-sky-200 px-1.5 py-0.5 rounded">Ctrl K</kbd>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="openAdminConsole()" class="relative flex items-center gap-1.5 text-xs font-extrabold text-sky-950 bg-yellow-300 hover:bg-yellow-400 border border-yellow-400 px-3 py-2 rounded-full transition shadow-2xs" title="Admin & Moderator Console">
+      <div class="flex items-center gap-1 sm:gap-2 order-2 sm:order-3">
+        <button onclick="openAdminConsole()" class="relative flex items-center gap-1 text-xs font-extrabold text-sky-950 bg-yellow-300 hover:bg-yellow-400 border border-yellow-400 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full transition shadow-2xs" title="Admin & Moderator Console">
           <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-sky-900"></i>
           <span class="hidden md:inline">Admin</span>
           <span id="adminAlertBadge" class="hidden min-w-[1.05rem] h-[1.05rem] px-1 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
 
-        <button onclick="openModal('myHubModal')" class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-sky-900 hover:text-sky-950 bg-sky-100/80 hover:bg-sky-200/70 px-3 py-2 rounded-full transition" title="My Listings & Student Hub">
-          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-sky-600"></i>
-          <span>My Hub</span>
+        <button onclick="openModal('myHubModal')" class="flex items-center gap-1.5 text-xs font-bold text-sky-900 hover:text-sky-950 bg-sky-100/80 hover:bg-sky-200/70 p-2 sm:px-3 sm:py-2 rounded-full transition" title="My Listings & Student Hub">
+          <i data-lucide="layout-grid" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-sky-600"></i>
+          <span class="hidden sm:inline">My Hub</span>
         </button>
 
         <button onclick="openModal('inboxModal')" class="relative p-2 text-sky-900 hover:bg-sky-200/60 rounded-full transition" title="Campus Meetup & Offer Inbox">
-          <i data-lucide="bell" class="w-5 h-5"></i>
-          <span id="inboxBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-sky-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="inboxBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[1rem] h-[1rem] px-1 rounded-full bg-sky-600 text-white text-[9px] font-extrabold flex items-center justify-center shadow-xs">0</span>
         </button>
         
         <button onclick="openModal('savedModal')" class="relative p-2 text-sky-900 hover:bg-sky-200/60 rounded-full transition" title="Saved Wishlist">
-          <i data-lucide="bookmark" class="w-5 h-5"></i>
-          <span id="savedBadge" class="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-yellow-400 text-sky-950 text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          <i data-lucide="bookmark" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="savedBadge" class="absolute -top-0.5 -right-0.5 min-w-[1rem] h-[1rem] px-1 rounded-full bg-yellow-400 text-sky-950 text-[9px] font-extrabold flex items-center justify-center shadow-xs">0</span>
         </button>
 
-        <button onclick="openPostModal()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-sm hover:shadow transition cursor-pointer">
+        <button onclick="openPostModal()" class="flex items-center gap-1 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold p-2 sm:px-3.5 sm:py-2 rounded-full shadow-sm hover:shadow transition cursor-pointer" title="Post Listing">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Post</span>
         </button>
 
         <div class="relative">
-          <button id="authBtn" onclick="handleAuthBtnClick()" class="flex items-center gap-2 bg-sky-950 hover:bg-sky-900 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-2xs">
-            <i data-lucide="user-check" class="w-3.5 h-3.5 text-yellow-300"></i>
-            <span id="authBtnLabel">Sign In</span>
+          <button id="authBtn" onclick="handleAuthBtnClick()" class="flex items-center gap-1.5 bg-sky-950 hover:bg-sky-900 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition shadow-2xs">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-yellow-300 shrink-0"></i>
+            <span id="authBtnLabel" class="max-w-[4.5rem] sm:max-w-none truncate">Sign In</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <section class="max-w-7xl mx-auto w-full px-4 pt-5 sm:pt-6">
-    <div id="heroBanner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-950 via-sky-800 to-sky-600 text-white p-6 sm:p-10 shadow-xl border border-sky-400/40 transition-all">
+  <section class="max-w-7xl mx-auto w-full px-3 sm:px-4 pt-4 sm:pt-6">
+    <div id="heroBanner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-sky-950 via-sky-800 to-sky-600 text-white p-4 sm:p-8 lg:p-10 shadow-xl border border-sky-400/40 transition-all">
       <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-yellow-300/20 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"></div>
 
-      <div id="heroContent" class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-opacity duration-300">
-        <div class="max-w-2xl space-y-3">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span id="campusCounter" class="uppercase tracking-wider text-yellow-300 bg-sky-950/70 px-3 py-1 rounded-full border border-yellow-300/30">CAMPUS 1 OF 8</span>
-            <span class="inline-flex items-center gap-1.5 bg-white/10 text-sky-100 px-3 py-1 rounded-full border border-white/15">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-yellow-300"></i>
+      <div id="heroContent" class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 transition-opacity duration-300">
+        <div class="max-w-2xl space-y-2.5 sm:space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+            <span id="campusCounter" class="uppercase tracking-wider text-yellow-300 bg-sky-950/70 px-2.5 sm:px-3 py-1 rounded-full border border-yellow-300/30">CAMPUS 1 OF 8</span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 text-sky-100 px-2.5 sm:px-3 py-1 rounded-full border border-white/15">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-yellow-300 shrink-0"></i>
               <span id="campusSpot">Sanciangko Lobby</span>
             </span>
-            <span id="campusLiveCountBadge" class="inline-flex items-center gap-1.5 bg-yellow-400/20 text-yellow-200 px-3 py-1 rounded-full border border-yellow-300/30">
+            <span id="campusLiveCountBadge" class="inline-flex items-center gap-1.5 bg-yellow-400/20 text-yellow-200 px-2.5 sm:px-3 py-1 rounded-full border border-yellow-300/30">
               <span class="w-1.5 h-1.5 rounded-full bg-yellow-300 animate-pulse"></span>
               <span id="campusLiveCount">10 active listings</span>
             </span>
           </div>
 
-          <h1 id="campusTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">UC Main Student Marketplace</h1>
-          <p id="campusDesc" class="text-sm sm:text-base text-sky-100/95 leading-relaxed">Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.</p>
-          <p id="campusTags" class="text-xs font-semibold text-yellow-300 tracking-wide">Engineering • CCS • Criminology • Customs Admin</p>
+          <h1 id="campusTitle" class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">UC Main Student Marketplace</h1>
+          <p id="campusDesc" class="text-xs sm:text-base text-sky-100/95 leading-relaxed">Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.</p>
+          <p id="campusTags" class="text-[11px] sm:text-xs font-semibold text-yellow-300 tracking-wide">Engineering • CCS • Criminology • Customs Admin</p>
           
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button id="browseCampusBtn" onclick="filterByActiveSlide()" class="bg-yellow-400 hover:bg-yellow-300 text-sky-950 font-extrabold text-sm px-5 py-2.5 rounded-full transition shadow-md flex items-center gap-1.5">
+          <div class="pt-1.5 sm:pt-2 flex flex-wrap items-center gap-2 sm:gap-3">
+            <button id="browseCampusBtn" onclick="filterByActiveSlide()" class="bg-yellow-400 hover:bg-yellow-300 text-sky-950 font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-md flex items-center gap-1.5">
               <span id="browseCampusBtnText">Browse UC Main</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <button onclick="openPostModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm px-5 py-2.5 rounded-full backdrop-blur transition">
+            <button onclick="openPostModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full backdrop-blur transition">
               Post Listing
             </button>
-            <button onclick="openAdminConsole()" class="md:hidden bg-yellow-300/25 border border-yellow-300/40 text-yellow-200 font-semibold text-sm px-4 py-2.5 rounded-full">
+            <button onclick="openAdminConsole()" class="md:hidden bg-yellow-300/25 border border-yellow-300/40 text-yellow-200 font-semibold text-xs px-3.5 py-2 rounded-full">
               Admin Panel
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 bg-sky-950/60 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-sky-400/30 shrink-0 lg:w-60">
-          <div onclick="openModal('savedModal')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-sky-200 font-semibold">Saved Wishlist</span>
-              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-2.5 bg-sky-950/60 backdrop-blur-md p-2.5 sm:p-4 rounded-2xl border border-sky-400/30 shrink-0 lg:w-60">
+          <div onclick="openModal('savedModal')" class="cursor-pointer hover:bg-white/10 p-2 sm:p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-[11px] text-sky-200 font-semibold truncate">Saved Wishlist</span>
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition shrink-0"></i>
             </div>
-            <div id="heroSavedCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0 saved</div>
+            <div id="heroSavedCount" class="text-xs sm:text-base font-extrabold text-white mt-0.5">0 saved</div>
           </div>
-          <div onclick="setQuickTab('Flash')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-yellow-300 font-semibold">Flash Market</span>
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
+          <div onclick="setQuickTab('Flash')" class="cursor-pointer hover:bg-white/10 p-2 sm:p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-[11px] text-yellow-300 font-semibold truncate">Flash Market</span>
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition shrink-0"></i>
             </div>
-            <div id="heroFlashCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 flash deal</div>
+            <div id="heroFlashCount" class="text-xs sm:text-base font-extrabold text-white mt-0.5">1 flash deal</div>
           </div>
-          <div onclick="setQuickTab('Swaps')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-sky-200 font-semibold">Direct Swaps</span>
-              <i data-lucide="repeat" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition"></i>
+          <div onclick="setQuickTab('Swaps')" class="cursor-pointer hover:bg-white/10 p-2 sm:p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] sm:text-[11px] text-sky-200 font-semibold truncate">Direct Swaps</span>
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition shrink-0"></i>
             </div>
-            <div id="heroSwapCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 available</div>
+            <div id="heroSwapCount" class="text-xs sm:text-base font-extrabold text-white mt-0.5">1 available</div>
           </div>
         </div>
       </div>
 
-      <div class="relative z-10 mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+      <div class="relative z-10 mt-5 sm:mt-6 flex items-center justify-between border-t border-white/15 pt-3.5 sm:pt-4">
         <div class="flex items-center gap-3">
           <div id="slideDots" class="flex gap-1.5"></div>
           <span id="carouselStatusText" class="hidden sm:inline text-[11px] text-sky-200/80 font-medium">Auto-rotating campuses</span>
         </div>
         <div class="flex gap-2">
-          <button onclick="prevSlide()" aria-label="Previous campus" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-          <button onclick="nextSlide()" aria-label="Next campus" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          <button onclick="prevSlide()" aria-label="Previous campus" class="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button onclick="nextSlide()" aria-label="Next campus" class="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto w-full px-4 pt-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3.5">
+  <section class="max-w-7xl mx-auto w-full px-3 sm:px-4 pt-6 sm:pt-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-2 mb-3">
       <div>
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-700">BROWSE BY CATEGORY</h2>
-        <p class="text-sm text-slate-500">Filter campus listings by verified department books, uniforms, calculators, and supplies</p>
+        <p class="text-xs sm:text-sm text-slate-500">Filter campus listings by verified department books, uniforms, calculators, and supplies</p>
       </div>
     </div>
-    <div id="categoryChips" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
+    <div id="categoryChips" class="flex gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
   </section>
 
-  <main id="feedSection" class="max-w-7xl mx-auto w-full px-4 py-7 flex-1">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+  <main id="feedSection" class="max-w-7xl mx-auto w-full px-3 sm:px-4 py-5 sm:py-7 flex-1">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-4">
       <div>
         <div class="flex items-center gap-2.5">
-          <h2 class="text-2xl font-extrabold text-slate-900">Campus Thrift Feed</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Campus Thrift Feed</h2>
           <span id="feedResultCount" class="text-xs font-extrabold bg-yellow-300 text-sky-950 px-2.5 py-1 rounded-full">10 items</span>
         </div>
-        <p class="text-sm text-slate-500">Click any item card for Quick-View, reporting, meetup spot details & Q&A</p>
+        <p class="text-xs sm:text-sm text-slate-500">Tap any item card for Quick-View, reporting, meetup spot details & Q&A</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-full bg-sky-100/90 p-1 text-xs font-bold border border-sky-200/70">
-          <button onclick="setTypeFilter('All')" id="tab-All" class="type-tab px-3.5 py-1.5 rounded-full bg-white text-sky-950 shadow-sm transition">All Items</button>
-          <button onclick="setTypeFilter('Swaps')" id="tab-Swaps" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">Swaps</button>
-          <button onclick="setTypeFilter('Free')" id="tab-Free" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">Free Items</button>
-          <button onclick="setTypeFilter('Flash')" id="tab-Flash" class="type-tab px-3.5 py-1.5 rounded-full text-sky-800 transition">⚡ Flash</button>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div class="inline-flex rounded-full bg-sky-100/90 p-1 text-xs font-bold border border-sky-200/70 shrink-0">
+          <button onclick="setTypeFilter('All')" id="tab-All" class="type-tab px-3 sm:px-3.5 py-1.5 rounded-full bg-white text-sky-950 shadow-sm transition">All Items</button>
+          <button onclick="setTypeFilter('Swaps')" id="tab-Swaps" class="type-tab px-3 sm:px-3.5 py-1.5 rounded-full text-sky-800 transition">Swaps</button>
+          <button onclick="setTypeFilter('Free')" id="tab-Free" class="type-tab px-3 sm:px-3.5 py-1.5 rounded-full text-sky-800 transition">Free Items</button>
+          <button onclick="setTypeFilter('Flash')" id="tab-Flash" class="type-tab px-3 sm:px-3.5 py-1.5 rounded-full text-sky-800 transition">⚡ Flash</button>
         </div>
       </div>
     </div>
 
-    <div class="bg-white border border-sky-200/80 rounded-2xl p-3 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative">
-          <select id="feedCampusSelect" onchange="syncCampusFilter(this.value)" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+    <div class="bg-white border border-sky-200/80 rounded-2xl p-2.5 sm:p-3 mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:flex-initial min-w-[130px]">
+          <select id="feedCampusSelect" onchange="syncCampusFilter(this.value)" class="w-full appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="All">Campus: All</option>
             <option value="UC Main">UC Main</option>
             <option value="UC Banilad">UC Banilad</option>
@@ -211,8 +215,8 @@
           <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
 
-        <div class="relative">
-          <select id="conditionFilterSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+        <div class="relative flex-1 sm:flex-initial min-w-[140px]">
+          <select id="conditionFilterSelect" onchange="renderItems()" class="w-full appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="All">Condition: Any</option>
             <option value="Brand New">Brand New</option>
             <option value="Like New">Like New</option>
@@ -227,9 +231,9 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2 ml-auto">
-        <div class="relative">
-          <select id="sortSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+      <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto sm:ml-auto">
+        <div class="relative flex-1 sm:flex-initial">
+          <select id="sortSelect" onchange="renderItems()" class="w-full appearance-none text-xs font-bold bg-sky-50 border border-sky-200 rounded-full pl-3.5 pr-8 py-2 text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
             <option value="newest">Sort: Newest</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
@@ -239,7 +243,7 @@
           <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-sky-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
 
-        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-200">
+        <div class="inline-flex rounded-full bg-sky-100 p-1 border border-sky-200 shrink-0">
           <button onclick="setViewMode('grid')" id="viewGridBtn" title="Grid View" class="p-1.5 rounded-full bg-white text-sky-900 shadow-2xs transition">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
           </button>
@@ -250,32 +254,32 @@
       </div>
     </div>
 
-    <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
 
-    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-sky-200">
+    <div id="emptyState" class="hidden text-center py-12 sm:py-16 px-4 bg-white rounded-3xl border border-sky-200">
       <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3">
         <i data-lucide="search-x" class="w-6 h-6"></i>
       </div>
-      <p class="text-lg font-bold text-slate-800">No campus listings match your filter.</p>
-      <p class="text-sm text-slate-500 mt-1">Try resetting filters or post the first listing for your campus!</p>
+      <p class="text-base sm:text-lg font-bold text-slate-800">No campus listings match your filter.</p>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">Try resetting filters or post the first listing for your campus!</p>
       <button onclick="resetFilters()" class="mt-4 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Reset All Filters</button>
     </div>
   </main>
 
-  <footer class="bg-sky-950 text-sky-100 mt-12">
-    <div class="max-w-7xl mx-auto px-4 py-12">
+  <footer class="bg-sky-950 text-sky-100 mt-10 sm:mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-10 sm:py-12">
       <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
         <div class="max-w-lg space-y-3">
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-sky-600 text-yellow-300 font-extrabold flex items-center justify-center tracking-tighter">TH</div>
             <span class="font-extrabold text-xl text-white">UC Thrift<span class="text-yellow-400">Hub.</span></span>
           </div>
-          <p class="text-sm text-sky-200/80 leading-relaxed">
+          <p class="text-xs sm:text-sm text-sky-200/80 leading-relaxed">
             Peer-to-peer sustainable student marketplace for the University of Cebu community. Connect with fellow Webmasters across all 8 campuses to buy, sell, and swap textbooks, uniforms, reviewers, and supplies safely.
           </p>
         </div>
 
-        <div class="bg-sky-900/70 border border-sky-700/60 rounded-2xl p-4 max-w-xs space-y-1.5">
+        <div class="bg-sky-900/70 border border-sky-700/60 rounded-2xl p-4 w-full md:max-w-xs space-y-1.5">
           <div class="text-xs font-extrabold text-yellow-300 flex items-center gap-1.5">
             <i data-lucide="shield-check" class="w-4 h-4"></i> Verified Campus Meetups Only
           </div>
@@ -286,7 +290,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-sky-200 mt-8 pb-8 border-b border-sky-800">
-        <div class="flex flex-wrap gap-6">
+        <div class="flex flex-wrap gap-4 sm:gap-6">
           <button onclick="showInfoModal('About UC ThriftHub', 'UC ThriftHub is an exclusive peer-to-peer student thrift and barter exchange built for University of Cebu students across all 8 campuses.')" class="hover:text-yellow-300">About</button>
           <button onclick="showInfoModal('Developers', 'Built by University of Cebu Webmasters student developers.')" class="hover:text-yellow-300">Developers</button>
           <button onclick="showInfoModal('Campus Safety', 'Always meet in designated campus meetup spots (e.g., Sanciangko Lobby, Banilad Atrium) during school hours and inspect items before paying.')" class="hover:text-yellow-300">Campus Safety</button>
@@ -299,32 +303,32 @@
         </button>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-sky-400 gap-2">
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left text-xs text-sky-400 gap-2">
         <span>© 2026 UC ThriftHub • University of Cebu Student Exchange</span>
         <span class="text-yellow-300 font-semibold">University of Cebu Webmasters</span>
       </div>
     </div>
   </footer>
 
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-sky-200 animate-fade-up">
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-sky-200 animate-fade-up">
       <div id="detailModalContent"></div>
     </div>
   </div>
 
-  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
-        <h3 id="actionModalTitle" class="text-lg font-extrabold text-sky-950">Contact Seller</h3>
+        <h3 id="actionModalTitle" class="text-base sm:text-lg font-extrabold text-sky-950">Contact Seller</h3>
         <button onclick="closeModal('actionModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <div id="actionItemSummary" class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200/80 text-sm"></div>
+      <div id="actionItemSummary" class="p-3 sm:p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200/80 text-sm"></div>
 
       <form onsubmit="submitAction(event)" class="space-y-3.5">
         <div id="offerPriceSection" class="space-y-2">
           <label class="block text-xs font-bold text-slate-700">Offer Option</label>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button type="button" id="offerListedBtn" onclick="setOfferMode('listed')" class="py-2 px-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-950 text-xs font-extrabold transition">
               Listed Price (<span id="listedPriceTag">₱0</span>)
             </button>
@@ -343,7 +347,7 @@
           <input id="swapOfferItemInput" placeholder="e.g. Scientific Calculator or Engineering Drawing Kit" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Safe Meetup Spot</label>
             <select id="meetupSpotSelect" class="w-full px-3 py-2 text-xs font-semibold border border-sky-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
@@ -379,11 +383,11 @@
     </div>
   </div>
 
-  <div id="postModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="postModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-sky-950">Post Campus Listing</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-sky-950">Post Campus Listing</h3>
           <p class="text-xs text-slate-500">Zero platform fees for verified UC student trades</p>
         </div>
         <button onclick="closeModal('postModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -401,7 +405,7 @@
           <input id="newTitle" required placeholder="e.g. Casio fx-991ES Plus Scientific Calculator" class="w-full px-3.5 py-2 text-sm border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Campus</label>
             <select id="newCampus" onchange="autoFillMeetupSpot()" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl bg-white">
@@ -429,7 +433,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Listing Type</label>
             <select id="newType" onchange="togglePriceField()" class="w-full px-2.5 py-2 text-sm border border-sky-200 rounded-xl bg-white">
@@ -454,7 +458,7 @@
           <input id="newSwapFor" placeholder="e.g. PATHFIT 2 textbook, drafting ruler, or index cards" class="w-full px-3.5 py-2 text-sm border border-sky-300 bg-sky-50/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Condition</label>
             <select id="newCondition" class="w-full px-3 py-2 text-sm border border-sky-200 rounded-xl bg-white">
@@ -482,37 +486,37 @@
     </div>
   </div>
 
-  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
-      <div class="p-5 border-b border-sky-100 flex justify-between items-center">
+  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
+      <div class="p-4 sm:p-5 border-b border-sky-100 flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-sky-950 flex items-center gap-2">
-            <i data-lucide="message-square-heart" class="w-5 h-5 text-sky-600"></i>
-            Campus Meetup & Offer Inbox
+          <h3 class="text-base sm:text-lg font-extrabold text-sky-950 flex items-center gap-2">
+            <i data-lucide="message-square-heart" class="w-5 h-5 text-sky-600 shrink-0"></i>
+            <span>Campus Meetup & Offer Inbox</span>
           </h3>
           <p class="text-xs text-slate-500">Track buy offers, swap proposals & live meetup coordination</p>
         </div>
         <button onclick="closeModal('inboxModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="inboxContainer" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div id="inboxContainer" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
     </div>
   </div>
 
-  <div id="myHubModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
-      <div class="p-5 border-b border-sky-100 flex justify-between items-center">
+  <div id="myHubModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up">
+      <div class="p-4 sm:p-5 border-b border-sky-100 flex justify-between items-center">
         <div>
-          <h3 class="text-lg font-extrabold text-sky-950">My Webmaster Hub</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-sky-950">My Webmaster Hub</h3>
           <p id="myHubSubtitle" class="text-xs text-slate-500">Manage your active listings, swaps, and student profile</p>
         </div>
         <button onclick="closeModal('myHubModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="myHubContainer" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+      <div id="myHubContainer" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1"></div>
     </div>
   </div>
 
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <h3 class="text-lg font-extrabold text-sky-950">Webmaster Sign In</h3>
         <button onclick="closeModal('authModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -535,8 +539,8 @@
     </div>
   </div>
 
-  <div id="savedModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="savedModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <h3 class="text-lg font-extrabold text-sky-950">Saved Campus Wishlist</h3>
         <button onclick="closeModal('savedModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -545,8 +549,8 @@
     </div>
   </div>
 
-  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3 border border-sky-200 animate-fade-up">
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-3 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <h3 id="infoModalTitle" class="text-lg font-extrabold text-sky-950"></h3>
         <button onclick="closeModal('infoModal')" class="p-1.5 rounded-full text-slate-400 hover:bg-sky-50 hover:text-sky-900"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -555,8 +559,8 @@
     </div>
   </div>
 
-  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-sky-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <h3 class="text-lg font-extrabold text-red-700 flex items-center gap-2">
           <i data-lucide="flag" class="w-5 h-5"></i> Report Campus Listing
@@ -586,8 +590,8 @@
     </div>
   </div>
 
-  <div id="adminPasswordModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
+  <div id="adminPasswordModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-sky-200 animate-fade-up">
       <div class="flex justify-between items-center">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-yellow-300 text-sky-950 flex items-center justify-center">
@@ -613,54 +617,54 @@
     </div>
   </div>
 
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up overflow-hidden">
-      <div class="bg-sky-950 text-white p-5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-yellow-400/20 border border-yellow-300/40 text-yellow-300 flex items-center justify-center">
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-sky-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-sky-200 animate-fade-up overflow-hidden">
+      <div class="bg-sky-950 text-white p-4 sm:p-5 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-yellow-400/20 border border-yellow-300/40 text-yellow-300 flex items-center justify-center shrink-0">
             <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-base sm:text-lg font-extrabold tracking-tight">Admin / Moderator Console</h3>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-yellow-400 text-sky-950 px-2 py-0.5 rounded-full">UC Trust & Safety</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">Admin / Moderator Console</h3>
+              <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider bg-yellow-400 text-sky-950 px-2 py-0.5 rounded-full">UC Trust & Safety</span>
             </div>
-            <p class="text-xs text-sky-200/80">Account Governance, Listing Moderation & Campus Transaction Monitoring</p>
+            <p class="text-[11px] sm:text-xs text-sky-200/80 truncate">Account Governance, Listing Moderation & Transactions</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="lockAdminConsole()" class="text-xs font-bold bg-white/10 hover:bg-white/20 text-yellow-300 px-3 py-1.5 rounded-full transition flex items-center gap-1">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="lockAdminConsole()" class="text-xs font-bold bg-white/10 hover:bg-white/20 text-yellow-300 px-2.5 sm:px-3 py-1.5 rounded-full transition flex items-center gap-1">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Lock</span>
           </button>
-          <button onclick="closeModal('adminModal')" class="p-2 rounded-full text-sky-300 hover:bg-white/10 hover:text-white transition">
+          <button onclick="closeModal('adminModal')" class="p-1.5 sm:p-2 rounded-full text-sky-300 hover:bg-white/10 hover:text-white transition">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <div class="bg-sky-50 px-5 pt-3 border-b border-sky-200 flex gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="setAdminTab('accounts')" id="adminTab-accounts" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0">
+      <div class="bg-sky-50 px-3 sm:px-5 pt-2.5 sm:pt-3 border-b border-sky-200 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setAdminTab('accounts')" id="adminTab-accounts" class="admin-tab px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0">
           <i data-lucide="users" class="w-3.5 h-3.5 text-sky-600"></i>
           <span>Manage Accounts</span>
           <span id="tabCount-accounts" class="text-[10px] bg-sky-100 text-sky-900 px-1.5 py-0.2 rounded-full">0</span>
         </button>
-        <button onclick="setAdminTab('listings')" id="adminTab-listings" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
+        <button onclick="setAdminTab('listings')" id="adminTab-listings" class="admin-tab px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
           <i data-lucide="flag" class="w-3.5 h-3.5 text-red-600"></i>
-          <span>Manage Listings & Reports</span>
+          <span>Listings & Reports</span>
           <span id="tabCount-listings" class="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.2 rounded-full">0</span>
         </button>
-        <button onclick="setAdminTab('transactions')" id="adminTab-transactions" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
+        <button onclick="setAdminTab('transactions')" id="adminTab-transactions" class="admin-tab px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0">
           <i data-lucide="activity" class="w-3.5 h-3.5 text-yellow-600"></i>
-          <span>Monitor Campus Transactions</span>
+          <span>Transactions</span>
           <span id="tabCount-transactions" class="text-[10px] bg-yellow-200 text-sky-950 px-1.5 py-0.2 rounded-full">0</span>
         </button>
       </div>
 
-      <div id="adminModalBody" class="p-5 overflow-y-auto flex-1 bg-sky-50/50 space-y-4"></div>
+      <div id="adminModalBody" class="p-3.5 sm:p-5 overflow-y-auto flex-1 bg-sky-50/50 space-y-4"></div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-sky-950 text-yellow-300 border border-sky-700 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+  <div id="toast" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden bg-sky-950 text-yellow-300 border border-sky-700 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center justify-center sm:justify-start gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-yellow-300 shrink-0"></i>
     <span id="toastText"></span>
   </div>
@@ -1023,7 +1027,7 @@
           : visible.filter(i => i.category === cat.name).length;
         const active = selectedCategory === cat.name;
         return `
-          <button onclick="selectCategory('${cat.name}')" class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${
+          <button onclick="selectCategory('${cat.name}')" class="shrink-0 flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold border transition ${
             active
               ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
               : 'bg-white text-slate-700 border-sky-200 hover:border-sky-500 hover:bg-sky-50'
@@ -1161,10 +1165,10 @@
       empty.classList.add("hidden");
 
       if (viewMode === "compact") {
-        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3.5";
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5";
         grid.innerHTML = filtered.map(item => renderCompactCard(item)).join("");
       } else {
-        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5";
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5";
         grid.innerHTML = filtered.map(item => renderGridCard(item)).join("");
       }
 
@@ -1184,7 +1188,7 @@
       return `
         <div onclick="openDetailModal(${item.id})" class="group cursor-pointer bg-white rounded-2xl border ${isRestricted || sellerSuspended ? 'border-yellow-500 bg-yellow-50/30' : 'border-sky-200/80'} overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-sky-400 transition-all duration-200 flex flex-col justify-between ${isSold ? 'opacity-70' : ''}">
           <div>
-            <div class="relative h-44 bg-gradient-to-br from-sky-100/80 via-sky-50 to-yellow-100/70 flex items-center justify-center text-5xl overflow-hidden">
+            <div class="relative h-40 sm:h-44 bg-gradient-to-br from-sky-100/80 via-sky-50 to-yellow-100/70 flex items-center justify-center text-5xl overflow-hidden">
               <span class="group-hover:scale-110 transition-transform duration-300 select-none">${item.emoji}</span>
               
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 max-w-[78%]">
@@ -1206,14 +1210,14 @@
               </button>
             </div>
 
-            <div class="p-4 space-y-2">
+            <div class="p-3.5 sm:p-4 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-sky-700 uppercase tracking-wide truncate">${item.category}</span>
                 ${item.qna && item.qna.length ? `<span class="text-[10px] font-bold text-slate-500 flex items-center gap-1 shrink-0"><i data-lucide="message-circle" class="w-3 h-3"></i> ${item.qna.length}</span>` : ''}
               </div>
               <h3 class="font-bold text-slate-900 text-sm line-clamp-2 min-h-[2.5rem] group-hover:text-sky-800 transition">${item.title}</h3>
 
-              <div class="flex items-baseline gap-2 pt-0.5">
+              <div class="flex items-baseline flex-wrap gap-1.5 sm:gap-2 pt-0.5">
                 <span class="text-lg font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Swap Trade' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
                 ${item.origPrice ? `<span class="text-xs text-slate-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
                 ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
@@ -1234,7 +1238,7 @@
             </div>
           </div>
 
-          <div class="px-4 py-2.5 bg-sky-50/70 border-t border-sky-100 flex items-center justify-between text-[11px] text-slate-500">
+          <div class="px-3.5 sm:px-4 py-2.5 bg-sky-50/70 border-t border-sky-100 flex items-center justify-between text-[11px] text-slate-500">
             <div class="flex items-center gap-1.5 truncate">
               <span class="w-6 h-6 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-sky-900 text-yellow-300'} font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</span>
               <span class="font-semibold text-slate-800 truncate">${item.seller}</span>
@@ -1258,28 +1262,28 @@
       const isBlocked = isSold || isRestricted || sellerSuspended;
 
       return `
-        <div onclick="openDetailModal(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-sky-200/80 p-3.5 shadow-2xs hover:shadow-md hover:border-sky-400 transition flex items-center gap-3.5 ${isSold ? 'opacity-70' : ''}">
-          <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-sky-100 to-yellow-100 flex items-center justify-center text-3xl shrink-0">
+        <div onclick="openDetailModal(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-sky-200/80 p-3 sm:p-3.5 shadow-2xs hover:shadow-md hover:border-sky-400 transition flex items-center gap-3 sm:gap-3.5 ${isSold ? 'opacity-70' : ''}">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-gradient-to-br from-sky-100 to-yellow-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
             ${item.emoji}
           </div>
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[10px] font-extrabold bg-sky-100 text-sky-950 px-2 py-0.5 rounded-full">${item.campus}</span>
-              <span class="text-[10px] font-semibold text-slate-500">${item.condition}</span>
+              <span class="text-[10px] font-semibold text-slate-500 truncate">${item.condition}</span>
               ${isRestricted ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">Restricted</span>` : ''}
               ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-yellow-300 text-sky-950 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
             </div>
-            <h3 class="font-bold text-slate-900 text-sm truncate">${item.title}</h3>
-            <div class="flex items-center justify-between pt-0.5">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-base font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
-                <span class="text-[11px] text-slate-500">• ${item.seller}</span>
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.title}</h3>
+            <div class="flex items-center justify-between pt-0.5 gap-2">
+              <div class="flex items-baseline gap-1.5 min-w-0">
+                <span class="text-sm sm:text-base font-extrabold text-sky-950 shrink-0">${item.price === 0 ? (isSwap ? 'Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-500 truncate">• ${item.seller}</span>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1 shrink-0">
                 <button onclick="event.stopPropagation(); toggleSave(${item.id})" class="p-1.5 rounded-full hover:bg-sky-50">
                   <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-yellow-400 text-yellow-500' : 'text-sky-600'}"></i>
                 </button>
-                <button ${isBlocked ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="text-xs font-extrabold px-3 py-1 rounded-full ${
+                <button ${isBlocked ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-full ${
                   isBlocked ? 'bg-slate-200 text-slate-500' : (isSwap ? 'bg-yellow-400 text-sky-950' : 'bg-sky-600 text-white')
                 }">
                   ${isRestricted ? 'Restricted' : sellerSuspended ? 'Suspended' : isSold ? 'Closed' : (isSwap ? 'Swap' : 'Offer')}
@@ -1321,13 +1325,13 @@
         : `<p class="text-xs text-slate-500 bg-sky-50/60 p-3 rounded-xl text-center">No public questions yet. Ask about condition, edition, or meetup time!</p>`;
 
       document.getElementById("detailModalContent").innerHTML = `
-        <div class="p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="bg-sky-900 text-yellow-300 text-xs font-extrabold px-3 py-1 rounded-full">${item.campus}</span>
               <span class="text-xs font-bold text-slate-500">${item.category}</span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 shrink-0">
               <button onclick="openReportModal(${item.id})" class="px-2.5 py-1.5 rounded-full text-xs font-bold text-red-600 hover:bg-red-50 border border-red-200 flex items-center gap-1 transition" title="Report this listing to Admin">
                 <i data-lucide="flag" class="w-3.5 h-3.5"></i> Report
               </button>
@@ -1351,17 +1355,17 @@
             </div>
           ` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-5 gap-5">
-            <div class="sm:col-span-2 h-48 sm:h-auto rounded-2xl bg-gradient-to-br from-sky-100 to-yellow-100 flex flex-col items-center justify-center p-4 relative">
-              <span class="text-6xl">${item.emoji}</span>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 sm:gap-5">
+            <div class="sm:col-span-2 h-40 sm:h-auto rounded-2xl bg-gradient-to-br from-sky-100 to-yellow-100 flex flex-col items-center justify-center p-4 relative">
+              <span class="text-5xl sm:text-6xl">${item.emoji}</span>
               <span class="mt-3 text-[11px] font-bold text-sky-950 bg-white/90 px-3 py-1 rounded-full">${item.condition}</span>
             </div>
 
             <div class="sm:col-span-3 space-y-3">
-              <h2 class="text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${item.title}</h2>
               
-              <div class="flex items-baseline gap-2.5">
-                <span class="text-2xl font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Direct Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+              <div class="flex items-baseline flex-wrap gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold text-sky-950">${item.price === 0 ? (isSwap ? 'Direct Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
                 ${item.origPrice ? `<span class="text-sm text-slate-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
                 ${discount > 0 ? `<span class="text-xs font-extrabold bg-yellow-300 text-sky-950 px-2 py-0.5 rounded-full">${discount}% OFF</span>` : ''}
               </div>
@@ -1372,7 +1376,7 @@
                 </div>
               ` : ''}
 
-              <p class="text-sm text-slate-600 leading-relaxed">${item.description || 'Verified student listing on UC ThriftHub.'}</p>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.description || 'Verified student listing on UC ThriftHub.'}</p>
 
               <div class="flex items-center gap-2 text-xs font-bold text-sky-950 bg-sky-100/80 px-3 py-2 rounded-xl">
                 <i data-lucide="map-pin" class="w-4 h-4 text-sky-600 shrink-0"></i>
@@ -1380,17 +1384,17 @@
               </div>
 
               <div class="flex items-center justify-between p-3 rounded-2xl border border-sky-200 bg-sky-50/50">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-sky-900 text-yellow-300'} font-extrabold text-xs flex items-center justify-center">${initials}</div>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1">
-                      ${item.seller}
-                      <i data-lucide="${sellerSuspended ? 'shield-x' : 'badge-check'}" class="w-3.5 h-3.5 ${sellerSuspended ? 'text-red-600' : 'text-sky-600'}"></i>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-full ${sellerSuspended ? 'bg-red-800 text-white' : 'bg-sky-900 text-yellow-300'} font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1 truncate">
+                      <span class="truncate">${item.seller}</span>
+                      <i data-lucide="${sellerSuspended ? 'shield-x' : 'badge-check'}" class="w-3.5 h-3.5 ${sellerSuspended ? 'text-red-600' : 'text-sky-600'} shrink-0"></i>
                     </div>
-                    <div class="text-[11px] text-slate-500">${item.sellerDept || 'Verified UC Webmaster'}</div>
+                    <div class="text-[11px] text-slate-500 truncate">${item.sellerDept || 'Verified UC Webmaster'}</div>
                   </div>
                 </div>
-                <div class="text-right">
+                <div class="text-right shrink-0">
                   <div class="text-xs font-extrabold text-yellow-600">★ ${item.rating || '4.9'}</div>
                   <div class="text-[10px] text-slate-400">Student Rating</div>
                 </div>
@@ -1398,13 +1402,13 @@
             </div>
           </div>
 
-          <div class="flex gap-2.5 pt-1">
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
             <button ${isBlocked ? 'disabled' : ''} onclick="closeModal('detailModal'); openActionModal(${item.id})" class="flex-1 py-3 rounded-xl font-extrabold text-sm transition shadow-sm ${
               isBlocked ? 'bg-slate-300 text-slate-600 cursor-not-allowed' : (isSwap ? 'bg-yellow-400 hover:bg-yellow-300 text-sky-950' : 'bg-sky-600 hover:bg-sky-700 text-white')
             }">
               ${isRestricted ? 'Restricted by Moderator' : sellerSuspended ? 'Seller Suspended' : isSold ? 'Item Closed' : (isSwap ? 'Propose Campus Swap' : 'Buy or Make Student Offer')}
             </button>
-            <button onclick="toggleSave(${item.id}); openDetailModal(${item.id})" class="px-4 py-3 rounded-xl border border-sky-200 hover:bg-sky-50 font-bold text-xs flex items-center gap-1.5">
+            <button onclick="toggleSave(${item.id}); openDetailModal(${item.id})" class="px-4 py-3 rounded-xl border border-sky-200 hover:bg-sky-50 font-bold text-xs flex items-center justify-center gap-1.5">
               <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-yellow-400 text-yellow-500' : 'text-sky-600'}"></i>
               <span>${isSaved ? 'Saved' : 'Save'}</span>
             </button>
@@ -1414,8 +1418,8 @@
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">Public Student Q&A (${(item.qna || []).length})</h4>
             <div class="space-y-2 max-h-44 overflow-y-auto">${qnaHtml}</div>
             <form onsubmit="submitQuestion(event, ${item.id})" class="flex gap-2">
-              <input id="qnaInput-${item.id}" required placeholder="Ask seller about edition, size, or availability..." class="flex-1 px-3.5 py-2 text-xs border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="submit" class="bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Ask</button>
+              <input id="qnaInput-${item.id}" required placeholder="Ask seller about edition, size, or availability..." class="flex-1 min-w-0 px-3.5 py-2 text-xs border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="submit" class="bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shrink-0">Ask</button>
             </form>
           </div>
         </div>
@@ -1494,10 +1498,10 @@
       document.getElementById("actionModalTitle").textContent = item.type === "Swap" ? "Propose Direct Campus Swap" : "Buy or Make Student Offer";
       document.getElementById("actionItemSummary").innerHTML = `
         <div class="flex items-center gap-3">
-          <span class="text-2xl">${item.emoji}</span>
-          <div>
-            <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.title}</div>
-            <div class="text-[11px] text-slate-500">Seller: <strong>${item.seller}</strong> • ${item.campus}</div>
+          <span class="text-2xl shrink-0">${item.emoji}</span>
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.title}</div>
+            <div class="text-[11px] text-slate-500 truncate">Seller: <strong>${item.seller}</strong> • ${item.campus}</div>
           </div>
         </div>
       `;
@@ -1625,11 +1629,11 @@
     function setAdminTab(tab) {
       activeAdminTab = tab;
       document.querySelectorAll(".admin-tab").forEach(btn => {
-        btn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0";
+        btn.className = "admin-tab px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-sky-950 flex items-center gap-1.5 shrink-0";
       });
       const activeBtn = document.getElementById(`adminTab-${tab}`);
       if (activeBtn) {
-        activeBtn.className = "admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0";
+        activeBtn.className = "admin-tab px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-sky-950 border-t border-x border-sky-200 flex items-center gap-1.5 shrink-0";
       }
       renderAdminModal();
     }
@@ -1646,7 +1650,7 @@
 
       if (activeAdminTab === "accounts") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3.5 sm:p-4 rounded-2xl border border-sky-200">
             <div>
               <h4 class="text-sm font-extrabold text-sky-950">Student Account Governance</h4>
               <p class="text-xs text-slate-500">Verify UC Webmasters, reject invalid IDs, or suspend accounts violating campus rules.</p>
@@ -1665,14 +1669,14 @@
                   : "bg-red-100 text-red-800";
 
               return `
-                <div class="bg-white p-4 rounded-2xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="space-y-1">
+                <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-sm font-extrabold text-slate-900">${acc.name}</span>
                       <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${statusBadge}">${acc.status}</span>
                       <span class="text-[11px] font-semibold text-slate-500">${acc.campus} • ${acc.dept}</span>
                     </div>
-                    <div class="text-xs text-slate-500">UC Email: <strong class="text-slate-700">${acc.studentId}</strong> • Strikes: <strong>${acc.strikes}</strong></div>
+                    <div class="text-xs text-slate-500 break-all">UC Email: <strong class="text-slate-700">${acc.studentId}</strong> • Strikes: <strong>${acc.strikes}</strong></div>
                     ${acc.reason ? `<div class="text-[11px] font-semibold text-red-700 bg-red-50 px-2.5 py-1 rounded-lg inline-block">Note: ${acc.reason}</div>` : ''}
                   </div>
 
@@ -1702,7 +1706,7 @@
 
       if (activeAdminTab === "listings") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3.5 sm:p-4 rounded-2xl border border-sky-200">
             <div>
               <h4 class="text-sm font-extrabold text-sky-950">Reported Listings Queue</h4>
               <p class="text-xs text-slate-500">Review student-reported listings and restrict or permanently remove policy violations.</p>
@@ -1721,8 +1725,8 @@
                   const currentItemStatus = targetItem ? targetItem.status : "Removed";
 
                   return `
-                    <div class="bg-white p-4 rounded-2xl border ${rep.status === 'Open' ? 'border-red-300' : 'border-sky-200'} space-y-2.5">
-                      <div class="flex items-start justify-between gap-2">
+                    <div class="bg-white p-3.5 sm:p-4 rounded-2xl border ${rep.status === 'Open' ? 'border-red-300' : 'border-sky-200'} space-y-2.5">
+                      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                         <div>
                           <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[10px] font-extrabold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">${rep.id}</span>
@@ -1731,7 +1735,7 @@
                           </div>
                           <div class="text-xs text-slate-600 mt-0.5">Seller: <strong>${rep.seller}</strong> • Reported by: <strong>${rep.reportedBy}</strong> (${rep.time})</div>
                         </div>
-                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${rep.status === 'Open' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full self-start shrink-0 ${rep.status === 'Open' ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-700'}">
                           Report: ${rep.status}
                         </span>
                       </div>
@@ -1740,7 +1744,7 @@
                         <strong>Reason:</strong> ${rep.reason} — <span class="text-slate-700">${rep.notes}</span>
                       </div>
 
-                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                         <span class="text-[11px] font-bold text-slate-500">Listing State: <strong class="text-slate-900">${currentItemStatus}</strong></span>
                         <div class="flex flex-wrap gap-1.5">
                           <button onclick="moderateListing(${rep.itemId}, 'Restricted', '${rep.id}')" class="text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-sky-950 px-3 py-1.5 rounded-xl transition">
@@ -1763,15 +1767,15 @@
             <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-900">All Marketplace Listings (Direct Restrict / Remove)</h5>
             <div class="space-y-2 max-h-60 overflow-y-auto">
               ${items.map(item => `
-                <div class="bg-white p-3 rounded-xl border border-sky-200 flex items-center justify-between gap-2">
+                <div class="bg-white p-3 rounded-xl border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="text-xl">${item.emoji}</span>
+                    <span class="text-xl shrink-0">${item.emoji}</span>
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-slate-900 truncate">${item.title}</div>
-                      <div class="text-[11px] text-slate-500">${item.seller} • ${item.campus} • Status: <strong>${item.status}</strong></div>
+                      <div class="text-[11px] text-slate-500 truncate">${item.seller} • ${item.campus} • Status: <strong>${item.status}</strong></div>
                     </div>
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
+                  <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
                     ${item.status !== 'Active' ? `
                       <button onclick="moderateListing(${item.id}, 'Active', null)" class="text-[11px] font-bold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg">Restore</button>
                     ` : ''}
@@ -1791,7 +1795,7 @@
 
       if (activeAdminTab === "transactions") {
         body.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-sky-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3.5 sm:p-4 rounded-2xl border border-sky-200">
             <div>
               <h4 class="text-sm font-extrabold text-sky-950">Campus Transaction & Meetup Audit Log</h4>
               <p class="text-xs text-slate-500">Monitor peer-to-peer offers and flag suspicious pricing or off-campus meetups.</p>
@@ -1803,8 +1807,8 @@
 
           <div class="space-y-2.5">
             ${transactions.map(txn => `
-              <div class="bg-white p-4 rounded-2xl border ${txn.flagged ? 'border-red-400 bg-red-50/30' : 'border-sky-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-1">
+              <div class="bg-white p-3.5 sm:p-4 rounded-2xl border ${txn.flagged ? 'border-red-400 bg-red-50/30' : 'border-sky-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-[10px] font-extrabold bg-sky-950 text-yellow-300 px-2 py-0.5 rounded-full">${txn.id}</span>
                     <span class="text-sm font-extrabold text-slate-900">${txn.itemTitle}</span>
@@ -1825,7 +1829,7 @@
                 </div>
 
                 <div class="shrink-0">
-                  <button onclick="toggleFlagTransaction('${txn.id}')" class="text-xs font-extrabold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${
+                  <button onclick="toggleFlagTransaction('${txn.id}')" class="w-full sm:w-auto justify-center text-xs font-extrabold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${
                     txn.flagged
                       ? 'bg-sky-600 hover:bg-sky-700 text-white'
                       : 'bg-yellow-400 hover:bg-yellow-300 text-sky-950'
@@ -1932,24 +1936,24 @@
           : "bg-yellow-200 text-sky-950";
 
         return `
-          <div class="rounded-2xl border border-sky-200 p-4 space-y-3 bg-sky-50/60">
+          <div class="rounded-2xl border border-sky-200 p-3.5 sm:p-4 space-y-3 bg-sky-50/60">
             <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">${m.itemTitle}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate">${m.itemTitle}</div>
                 <div class="text-[11px] text-slate-500">With <strong>${m.counterparty}</strong> • ${m.offerAmount}</div>
               </div>
               <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${statusColor}">${m.status}</span>
             </div>
 
-            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-sky-950 bg-white px-3 py-1.5 rounded-xl border border-sky-200/70">
+            <div class="flex flex-wrap gap-1.5 sm:gap-2 text-[11px] font-semibold text-sky-950 bg-white px-3 py-1.5 rounded-xl border border-sky-200/70">
               <span>📍 ${m.meetupSpot}</span>
-              <span>•</span>
+              <span class="hidden sm:inline">•</span>
               <span>🕒 ${m.meetupTime}</span>
             </div>
 
             <div class="space-y-1.5 max-h-36 overflow-y-auto">
               ${m.thread.map(msg => `
-                <div class="text-xs p-2.5 rounded-xl ${msg.sender === 'You' ? 'bg-sky-700 text-white ml-6' : 'bg-white border border-sky-200 text-slate-800 mr-6'}">
+                <div class="text-xs p-2.5 rounded-xl ${msg.sender === 'You' ? 'bg-sky-700 text-white ml-4 sm:ml-6' : 'bg-white border border-sky-200 text-slate-800 mr-4 sm:mr-6'}">
                   <div class="flex justify-between text-[10px] opacity-75 mb-0.5 font-bold">
                     <span>${msg.sender}</span>
                     <span>${msg.time}</span>
@@ -1960,8 +1964,8 @@
             </div>
 
             <form onsubmit="sendInboxReply(event, ${m.id})" class="flex gap-2">
-              <input id="replyInput-${m.id}" required placeholder="Send quick meetup reply..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">Send</button>
+              <input id="replyInput-${m.id}" required placeholder="Send quick meetup reply..." class="flex-1 min-w-0 px-3 py-1.5 text-xs bg-white border border-sky-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition shrink-0">Send</button>
             </form>
           </div>
         `;
@@ -1991,18 +1995,18 @@
       const myListings = items.filter(i => i.isMine || (currentUser && i.seller === currentUser.name));
 
       container.innerHTML = `
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
-            <div class="text-lg font-extrabold text-sky-950">${myListings.length}</div>
-            <div class="text-[11px] font-bold text-sky-800">My Listings</div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+          <div class="p-2.5 sm:p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-sky-950">${myListings.length}</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-sky-800">My Listings</div>
           </div>
-          <div class="p-3 rounded-2xl bg-yellow-100 border border-yellow-300 text-center">
-            <div class="text-lg font-extrabold text-sky-950">${savedIds.size}</div>
-            <div class="text-[11px] font-bold text-sky-900">Saved Items</div>
+          <div class="p-2.5 sm:p-3 rounded-2xl bg-yellow-100 border border-yellow-300 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-sky-950">${savedIds.size}</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-sky-900">Saved Items</div>
           </div>
-          <div class="p-3 rounded-2xl bg-sky-100/70 border border-sky-200 text-center">
-            <div class="text-lg font-extrabold text-sky-950">${messages.length}</div>
-            <div class="text-[11px] font-bold text-sky-800">Active Offers</div>
+          <div class="p-2.5 sm:p-3 rounded-2xl bg-sky-100/70 border border-sky-200 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-sky-950">${messages.length}</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-sky-800">Active Offers</div>
           </div>
         </div>
 
@@ -2012,18 +2016,18 @@
         </div>
 
         ${myListings.length === 0
-          ? `<div class="text-center py-8 bg-sky-50/60 rounded-2xl border border-sky-200/80 space-y-2">
+          ? `<div class="text-center py-8 px-4 bg-sky-50/60 rounded-2xl border border-sky-200/80 space-y-2">
               <p class="text-xs font-bold text-slate-600">You haven't posted any campus listings yet.</p>
               <button onclick="closeModal('myHubModal'); openPostModal()" class="bg-sky-600 text-white text-xs font-bold px-4 py-2 rounded-full">Create First Listing</button>
             </div>`
           : `<div class="space-y-2.5">
               ${myListings.map(item => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-sky-200 bg-white">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="text-2xl">${item.emoji}</span>
+                <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border border-sky-200 bg-white">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-2xl shrink-0">${item.emoji}</span>
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-slate-900 truncate">${item.title}</div>
-                      <div class="text-[11px] text-slate-500">${item.campus} • ${item.price === 0 ? item.type : '₱' + item.price} • <strong class="${item.status === 'Sold' ? 'text-yellow-600' : 'text-sky-700'}">${item.status || 'Active'}</strong></div>
+                      <div class="text-[11px] text-slate-500 truncate">${item.campus} • ${item.price === 0 ? item.type : '₱' + item.price} • <strong class="${item.status === 'Sold' ? 'text-yellow-600' : 'text-sky-700'}">${item.status || 'Active'}</strong></div>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
@@ -2202,12 +2206,12 @@
         return;
       }
       container.innerHTML = savedItems.map(i => `
-        <div class="flex items-center justify-between p-3 rounded-2xl border border-sky-200 bg-sky-50/60">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-sky-200 bg-sky-50/60">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-2xl">${i.emoji}</span>
+            <span class="text-2xl shrink-0">${i.emoji}</span>
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-slate-900 truncate">${i.title}</div>
-              <div class="text-[11px] text-slate-500">${i.campus} • ${i.price === 0 ? i.type : '₱' + i.price.toLocaleString()}</div>
+              <div class="text-[11px] text-slate-500 truncate">${i.campus} • ${i.price === 0 ? i.type : '₱' + i.price.toLocaleString()}</div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
