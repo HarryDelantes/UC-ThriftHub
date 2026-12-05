@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UC ThriftHub: Development of a Web-Based Preloved Marketplace System and Trading for Affordable Student Essentials at University of Cebu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-stone-900 min-h-screen flex flex-col selection:bg-emerald-800 selection:text-lime-200">
+
+  <!-- TOP GLASSMORPHIC NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/85 backdrop-blur-md border-b border-stone-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+      <!-- Logo & Quick Campus Selector -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-950 to-emerald-800 text-lime-300 font-extrabold text-base flex items-center justify-center shadow-sm tracking-tighter group-hover:scale-105 transition">
+            TH
+          </div>
+          <span class="font-extrabold text-xl tracking-tight text-emerald-950">UC Thrift<span class="text-orange-600">Hub.</span></span>
+        </a>
+
+        <div class="relative hidden md:block">
+          <select id="navCampusSelect" onchange="syncCampusFilter(this.value)" aria-label="Filter by UC Campus" class="appearance-none text-xs font-bold bg-stone-200/70 hover:bg-stone-200 text-stone-800 rounded-full pl-3.5 pr-8 py-2 border border-stone-300/70 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer transition">
+            <option value="All">All UC Campuses</option>
+            <option value="UC Main">UC Main</option>
+            <option value="UC Banilad">UC Banilad</option>
+            <option value="UC LM">UC Lapu-Lapu & Mandaue</option>
+            <option value="UC METC">UC METC</option>
+            <option value="UC PRI">UC PRI High School</option>
+            <option value="UC Pardo-Talisay">UC Pardo-Talisay</option>
+            <option value="UC South">UC South Campus</option>
+            <option value="UCMed">UCMed Clinical</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-md relative">
+        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="searchInput" type="text" oninput="renderItems()" placeholder="Search thrifted items, books, calculators..." class="w-full pl-9 pr-14 py-2 text-sm bg-white/90 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white shadow-2xs transition" />
+        <kbd class="hidden lg:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-stone-400 bg-stone-100 border border-stone-200 px-1.5 py-0.5 rounded">Ctrl K</kbd>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button onclick="setQuickTab('Flash')" class="hidden xl:flex items-center gap-1 text-xs font-bold text-stone-700 hover:text-orange-600 px-2.5 py-1.5 rounded-full hover:bg-orange-50 transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-orange-500 fill-orange-500"></i> Flash
+        </button>
+
+        <!-- My Hub (Dashboard) Button -->
+        <button onclick="openModal('myHubModal')" class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-emerald-900 bg-stone-200/60 hover:bg-stone-200 px-3 py-2 rounded-full transition" title="My Listings & Student Hub">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-emerald-800"></i>
+          <span>My Hub</span>
+        </button>
+
+        <!-- Inbox / Meetup Offers Button -->
+        <button onclick="openModal('inboxModal')" class="relative p-2 text-stone-700 hover:bg-stone-200/70 rounded-full transition" title="Campus Meetup & Offer Inbox">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span id="inboxBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+        </button>
+        
+        <!-- Saved Items Drawer Trigger -->
+        <button onclick="openModal('savedModal')" class="relative p-2 text-stone-700 hover:bg-stone-200/70 rounded-full transition" title="Saved Wishlist">
+          <i data-lucide="bookmark" class="w-5 h-5"></i>
+          <span id="savedBadge" class="absolute -top-0.5 -right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-orange-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+        </button>
+
+        <!-- Post Button -->
+        <button onclick="openPostModal()" class="flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-sm hover:shadow transition cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Post</span>
+        </button>
+
+        <!-- User Profile / Auth Button -->
+        <div class="relative">
+          <button id="authBtn" onclick="handleAuthBtnClick()" class="flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition shadow-2xs">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-lime-300"></i>
+            <span id="authBtnLabel">Sign In</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- UPGRADED HERO CAMPUS CAROUSEL BANNER -->
+  <section class="max-w-7xl mx-auto w-full px-4 pt-5 sm:pt-6">
+    <div id="heroBanner" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-800 text-white p-6 sm:p-10 shadow-xl border border-emerald-700/40 transition-all">
+      <!-- Decorative Ambient Glows -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-lime-400/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl"></div>
+
+      <div id="heroContent" class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-opacity duration-300">
+        <div class="max-w-2xl space-y-3">
+          <!-- Top Pills: Campus Index + Verified Meetup Spot + Live Count -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span id="campusCounter" class="uppercase tracking-wider text-lime-300 bg-emerald-950/60 px-3 py-1 rounded-full border border-lime-300/20">CAMPUS 1 OF 8</span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 text-emerald-100 px-3 py-1 rounded-full border border-white/15">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
+              <span id="campusSpot">Sanciangko Lobby</span>
+            </span>
+            <span id="campusLiveCountBadge" class="inline-flex items-center gap-1.5 bg-lime-400/20 text-lime-200 px-3 py-1 rounded-full border border-lime-300/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-lime-300 animate-pulse"></span>
+              <span id="campusLiveCount">10 active listings</span>
+            </span>
+          </div>
+
+          <h1 id="campusTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">UC Main Student Marketplace</h1>
+          <p id="campusDesc" class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.</p>
+          <p id="campusTags" class="text-xs font-semibold text-orange-300 tracking-wide">Engineering • CCS • Criminology • Customs Admin</p>
+          
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button id="browseCampusBtn" onclick="filterByActiveSlide()" class="bg-lime-300 hover:bg-lime-200 text-emerald-950 font-extrabold text-sm px-5 py-2.5 rounded-full transition shadow-md flex items-center gap-1.5">
+              <span id="browseCampusBtnText">Browse UC Main</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="openPostModal()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-5 py-2.5 rounded-full backdrop-blur transition">
+              Post Listing
+            </button>
+            <button onclick="openModal('myHubModal')" class="sm:hidden bg-emerald-950/60 border border-emerald-500/30 text-lime-200 font-semibold text-sm px-4 py-2.5 rounded-full">
+              My Hub
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Quick Stats Box -->
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 bg-emerald-950/55 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-emerald-500/25 shrink-0 lg:w-60">
+          <div onclick="openModal('savedModal')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-emerald-200 font-semibold">Saved Wishlist</span>
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-lime-300 group-hover:scale-110 transition"></i>
+            </div>
+            <div id="heroSavedCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0 saved</div>
+          </div>
+          <div onclick="setQuickTab('Flash')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-orange-300 font-semibold">Flash Market</span>
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-orange-400 group-hover:scale-110 transition"></i>
+            </div>
+            <div id="heroFlashCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 flash deal</div>
+          </div>
+          <div onclick="setQuickTab('Swaps')" class="cursor-pointer hover:bg-white/10 p-2.5 rounded-xl transition group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-lime-300 font-semibold">Direct Swaps</span>
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-lime-300 group-hover:scale-110 transition"></i>
+            </div>
+            <div id="heroSwapCount" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1 available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide Controls -->
+      <div class="relative z-10 mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+        <div class="flex items-center gap-3">
+          <div id="slideDots" class="flex gap-1.5"></div>
+          <span id="carouselStatusText" class="hidden sm:inline text-[11px] text-emerald-200/70 font-medium">Auto-rotating campuses</span>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="prevSlide()" aria-label="Previous campus" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button onclick="nextSlide()" aria-label="Next campus" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE BY CATEGORY WITH ICONS & LIVE COUNTS -->
+  <section class="max-w-7xl mx-auto w-full px-4 pt-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3.5">
+      <div>
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">BROWSE BY CATEGORY</h2>
+        <p class="text-sm text-stone-500">Filter campus listings by verified department books, uniforms, calculators, and supplies</p>
+      </div>
+    </div>
+    <div id="categoryChips" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
+  </section>
+
+  <!-- CAMPUS MARKETPLACE FEED -->
+  <main id="feedSection" class="max-w-7xl mx-auto w-full px-4 py-7 flex-1">
+    <!-- Header & Primary Type Tabs -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-2xl font-extrabold text-stone-900">Campus Thrift Feed</h2>
+          <span id="feedResultCount" class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full">10 items</span>
+        </div>
+        <p class="text-sm text-stone-500">Click any item card for Quick-View, meetup spot details & Q&A</p>
+      </div>
+
+      <!-- Type Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-full bg-stone-200/80 p-1 text-xs font-bold">
+          <button onclick="setTypeFilter('All')" id="tab-All" class="type-tab px-3.5 py-1.5 rounded-full bg-white text-emerald-950 shadow-sm transition">All Items</button>
+          <button onclick="setTypeFilter('Swaps')" id="tab-Swaps" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">Swaps</button>
+          <button onclick="setTypeFilter('Free')" id="tab-Free" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">Free Items</button>
+          <button onclick="setTypeFilter('Flash')" id="tab-Flash" class="type-tab px-3.5 py-1.5 rounded-full text-stone-600 transition">⚡ Flash</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVANCED FEED CONTROLS BAR (Campus, Condition, Sort, View Toggle) -->
+    <div class="bg-white border border-stone-200/90 rounded-2xl p-3 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Campus Dropdown -->
+        <div class="relative">
+          <select id="feedCampusSelect" onchange="syncCampusFilter(this.value)" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+            <option value="All">Campus: All</option>
+            <option value="UC Main">UC Main</option>
+            <option value="UC Banilad">UC Banilad</option>
+            <option value="UC LM">UC LM</option>
+            <option value="UC METC">UC METC</option>
+            <option value="UC PRI">UC PRI</option>
+            <option value="UC Pardo-Talisay">UC Pardo-Talisay</option>
+            <option value="UC South">UC South</option>
+            <option value="UCMed">UCMed</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Condition Filter Pill -->
+        <div class="relative">
+          <select id="conditionFilterSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+            <option value="All">Condition: Any</option>
+            <option value="Brand New">Brand New</option>
+            <option value="Like New">Like New</option>
+            <option value="Gently Used">Gently Used</option>
+            <option value="Fair / Academic Usable">Fair / Academic Usable</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Reset Active Filters Button (Shown when filtered) -->
+        <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-xs font-bold text-orange-600 hover:text-orange-700 px-2.5 py-1.5 rounded-full hover:bg-orange-50 transition flex items-center gap-1">
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <!-- Sort Dropdown -->
+        <div class="relative">
+          <select id="sortSelect" onchange="renderItems()" class="appearance-none text-xs font-bold bg-[#FAF8F5] border border-stone-200 rounded-full pl-3.5 pr-8 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 cursor-pointer">
+            <option value="newest">Sort: Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="discount">Biggest Discount</option>
+            <option value="views">Most Viewed</option>
+          </select>
+          <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Grid / Compact View Toggle -->
+        <div class="inline-flex rounded-full bg-stone-100 p-1 border border-stone-200">
+          <button onclick="setViewMode('grid')" id="viewGridBtn" title="Grid View" class="p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="setViewMode('compact')" id="viewCompactBtn" title="Compact List View" class="p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid / Compact Container -->
+    <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+      <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <p class="text-lg font-bold text-stone-700">No campus listings match your filter.</p>
+      <p class="text-sm text-stone-500 mt-1">Try resetting filters or post the first listing for your campus!</p>
+      <button onclick="resetFilters()" class="mt-4 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Reset All Filters</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0C1D18] text-stone-300 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div class="max-w-lg space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-800 text-lime-300 font-extrabold flex items-center justify-center tracking-tighter">TH</div>
+            <span class="font-extrabold text-xl text-white">UC Thrift<span class="text-orange-500">Hub.</span></span>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Peer-to-peer sustainable student marketplace for the University of Cebu community. Connect with fellow Webmasters across all 8 campuses to buy, sell, and swap textbooks, uniforms, reviewers, and supplies safely.
+          </p>
+        </div>
+
+        <div class="bg-emerald-950/80 border border-emerald-800/60 rounded-2xl p-4 max-w-xs space-y-1.5">
+          <div class="text-xs font-extrabold text-lime-300 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Verified Campus Meetups Only
+          </div>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            Meet at designated campus lobbies or atriums during school hours. Inspect items before exchanging cash or swap goods.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-stone-300 mt-8 pb-8 border-b border-emerald-900/60">
+        <div class="flex flex-wrap gap-6">
+          <button onclick="showInfoModal('About UC ThriftHub', 'UC ThriftHub is an exclusive peer-to-peer student thrift and barter exchange built for University of Cebu students across all 8 campuses.')" class="hover:text-lime-300">About</button>
+          <button onclick="showInfoModal('Developers', 'Built by University of Cebu Webmasters student developers.')" class="hover:text-lime-300">Developers</button>
+          <button onclick="showInfoModal('Campus Safety', 'Always meet in designated campus meetup spots (e.g., Sanciangko Lobby, Banilad Atrium) during school hours and inspect items before paying.')" class="hover:text-lime-300">Campus Safety</button>
+          <button onclick="showInfoModal('FAQ', '1. Who can join? Verified UC students.\n2. Are there fees? Zero platform fees for student-to-student trades.')" class="hover:text-lime-300">FAQ</button>
+          <button onclick="showInfoModal('Honor Code & Terms', 'All listings must comply with UC Student Manual guidelines. Prohibited items will be removed immediately.')" class="hover:text-lime-300">Honor Code & Terms</button>
+        </div>
+
+        <button onclick="resetDemoData()" class="text-stone-400 hover:text-orange-400 underline underline-offset-4 transition">
+          Reset Demo Data
+        </button>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
+        <span>© 2026 UC ThriftHub • University of Cebu Student Exchange</span>
+        <span class="text-emerald-400/80 font-semibold">University of Cebu Webmasters</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: ITEM QUICK-VIEW & Q&A DETAIL MODAL
+  ========================================================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 animate-fade-up">
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: MAKE AN OFFER / PROPOSE SWAP / MEETUP SCHEDULER
+  ========================================================== -->
+  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <h3 id="actionModalTitle" class="text-lg font-extrabold text-stone-900">Contact Seller</h3>
+        <button onclick="closeModal('actionModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="actionItemSummary" class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200/80 text-sm"></div>
+
+      <form onsubmit="submitAction(event)" class="space-y-3.5">
+        <!-- Offer Mode Toggle (Shown for paid items) -->
+        <div id="offerPriceSection" class="space-y-2">
+          <label class="block text-xs font-bold text-stone-700">Offer Option</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="offerListedBtn" onclick="setOfferMode('listed')" class="py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 text-xs font-extrabold transition">
+              Listed Price (<span id="listedPriceTag">₱0</span>)
+            </button>
+            <button type="button" id="offerCounterBtn" onclick="setOfferMode('counter')" class="py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition">
+              Student Counter-Offer
+            </button>
+          </div>
+          <div id="counterPriceWrapper" class="hidden pt-1">
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Your Proposed Budget (₱)</label>
+            <input id="counterPriceInput" type="number" min="0" class="w-full px-3.5 py-2 text-sm font-bold border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+        </div>
+
+        <!-- Swap Offer Input (Shown for Swap items) -->
+        <div id="swapOfferSection" class="hidden">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Item You're Offering to Swap</label>
+          <input id="swapOfferItemInput" placeholder="e.g. Scientific Calculator or Engineering Drawing Kit" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+
+        <!-- Preset Safe Campus Meetup Spot & Time -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Safe Meetup Spot</label>
+            <select id="meetupSpotSelect" class="w-full px-3 py-2 text-xs font-semibold border border-stone-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+              <option>Sanciangko Lobby</option>
+              <option>Banilad Atrium</option>
+              <option>Main Library Entrance</option>
+              <option>Campus Canteen / Food Court</option>
+              <option>LM Tech Quadrangle</option>
+              <option>METC Alumnus Deck</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Preferred Time Slot</label>
+            <select id="meetupTimeSelect" class="w-full px-3 py-2 text-xs font-semibold border border-stone-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+              <option>Today • 12:00 PM (Lunch)</option>
+              <option>Today • 4:30 PM (Dismissal)</option>
+              <option>Tomorrow • 10:00 AM</option>
+              <option>Tomorrow • 1:30 PM</option>
+              <option>Flexible / Class Break</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Note to Seller</label>
+          <textarea id="actionMessage" required rows="2" class="w-full p-3 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Hi! Can we meet between classes?"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition">
+          Send Request to Webmaster
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ENHANCED POST LISTING FORM
+  ========================================================== -->
+  <div id="postModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-extrabold text-stone-900">Post Campus Listing</h3>
+          <p class="text-xs text-stone-500">Zero platform fees for verified UC student trades</p>
+        </div>
+        <button onclick="closeModal('postModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="handleCreateListing(event)" class="space-y-3.5">
+        <!-- Emoji / Visual Icon Picker -->
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">Choose Item Icon</label>
+          <div id="emojiPicker" class="flex flex-wrap gap-1.5"></div>
+          <input type="hidden" id="newEmoji" value="📘" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Item Title</label>
+          <input id="newTitle" required placeholder="e.g. Casio fx-991ES Plus Scientific Calculator" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Campus</label>
+            <select id="newCampus" onchange="autoFillMeetupSpot()" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+              <option value="UC Main">UC Main</option>
+              <option value="UC Banilad">UC Banilad</option>
+              <option value="UC LM">UC LM</option>
+              <option value="UC METC">UC METC</option>
+              <option value="UC PRI">UC PRI</option>
+              <option value="UC Pardo-Talisay">UC Pardo-Talisay</option>
+              <option value="UC South">UC South</option>
+              <option value="UCMed">UCMed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Category</label>
+            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+              <option>Textbooks & Reviewers</option>
+              <option>Uniforms & Apparel</option>
+              <option>Calculators & Electronics</option>
+              <option>Electronics & Gadgets</option>
+              <option>General Supplies</option>
+              <option>Crafts</option>
+              <option>Fashion</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Listing Type</label>
+            <select id="newType" onchange="togglePriceField()" class="w-full px-2.5 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+              <option value="Sale">For Sale</option>
+              <option value="Swap">Direct Swap</option>
+              <option value="Free">Free Item</option>
+              <option value="Flash">Flash Market</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Price (₱)</label>
+            <input id="newPrice" type="number" min="0" value="250" required class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Orig. Price</label>
+            <input id="newOrigPrice" type="number" min="0" placeholder="Optional" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+          </div>
+        </div>
+
+        <!-- Optional 'Looking to Swap For' field when Direct Swap is selected -->
+        <div id="swapForWrapper" class="hidden">
+          <label class="block text-xs font-bold text-teal-800 mb-1">Looking to Swap For</label>
+          <input id="newSwapFor" placeholder="e.g. PATHFIT 2 textbook, drafting ruler, or index cards" class="w-full px-3.5 py-2 text-sm border border-teal-300 bg-teal-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-700" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Condition</label>
+            <select id="newCondition" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-white">
+              <option>Brand New</option>
+              <option>Like New</option>
+              <option>Gently Used</option>
+              <option>Fair / Academic Usable</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Preferred Meetup Spot</label>
+            <input id="newMeetupSpot" value="Sanciangko Lobby" required class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Item Description & Notes</label>
+          <textarea id="newDescription" rows="2" required placeholder="Mention edition, size, minor wear, or included accessories..." class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
+          Publish to UC ThriftHub
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: CAMPUS MEETUP & OFFER INBOX
+  ========================================================== -->
+  <div id="inboxModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-stone-200 animate-fade-up">
+      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
+            <i data-lucide="message-square-heart" class="w-5 h-5 text-emerald-700"></i>
+            Campus Meetup & Offer Inbox
+          </h3>
+          <p class="text-xs text-stone-500">Track buy offers, swap proposals & live meetup coordination</p>
+        </div>
+        <button onclick="closeModal('inboxModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="inboxContainer" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: MY HUB (STUDENT DASHBOARD & LISTING MANAGER)
+  ========================================================== -->
+  <div id="myHubModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-stone-200 animate-fade-up">
+      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-extrabold text-stone-900">My Webmaster Hub</h3>
+          <p id="myHubSubtitle" class="text-xs text-stone-500">Manage your active listings, swaps, and student profile</p>
+        </div>
+        <button onclick="closeModal('myHubModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="myHubContainer" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: SIGN IN / PROFILE
+  ========================================================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold text-stone-900">Webmaster Sign In</h3>
+        <button onclick="closeModal('authModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleSignIn(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Student Name</label>
+          <input id="studentNameInput" required placeholder="e.g. Juan Dela Cruz" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Department / Course</label>
+          <input id="studentDeptInput" required placeholder="e.g. BSIT - 3rd Year (UC Main)" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">UC Student ID / Email</label>
+          <input id="studentEmailInput" required placeholder="21409876@uc.edu.ph" class="w-full px-3.5 py-2 text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm transition">Verify & Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 7: SAVED ITEMS WISHLIST
+  ========================================================== -->
+  <div id="savedModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-stone-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold text-stone-900">Saved Campus Wishlist</h3>
+        <button onclick="closeModal('savedModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="savedListContainer" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 8: FOOTER INFO
+  ========================================================== -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3 border border-stone-200 animate-fade-up">
+      <div class="flex justify-between items-center">
+        <h3 id="infoModalTitle" class="text-lg font-extrabold text-stone-900"></h3>
+        <button onclick="closeModal('infoModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="infoModalBody" class="text-sm text-stone-600 whitespace-pre-line leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-950 text-lime-200 border border-emerald-700 text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-300 shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CAMPUS & CATEGORY METADATA
+    // =========================================================
+    const campuses = [
+      { id: "UC Main", spot: "Sanciangko Lobby", title: "UC Main Student Marketplace", desc: "Buy, sell, and swap engineering calculators, PE uniforms, and departmental textbooks.", tags: "Engineering • CCS • Criminology • Customs Admin" },
+      { id: "UC Banilad", spot: "Banilad Atrium", title: "UC Banilad Peer Exchange", desc: "Buy, sell, and swap clinical scrubs, nursing duty kits, and dorm essentials.", tags: "Nursing • Allied Health • CBA • Medicine" },
+      { id: "UC LM", spot: "LM Tech Quadrangle", title: "UC LM Tech & Engineering Exchange", desc: "Microcontrollers, drafting boards, IT reviewers, and lab gowns.", tags: "Maritime • Engineering • IT • Hospitality" },
+      { id: "UC METC", spot: "Alumnus Deck", title: "UC METC Maritime Board", desc: "Deck uniforms, navigation plotters, SOLAS reviewers, and sea-phase gear.", tags: "Marine Transportation • Marine Engineering" },
+      { id: "UC PRI", spot: "Senior High Hub", title: "UC PRI High School Marketplace", desc: "SHS strand modules, graphing supplies, and school uniforms.", tags: "STEM • ABM • HUMSS • TVL" },
+      { id: "UC Pardo-Talisay", spot: "South Commons", title: "UC Pardo-Talisay Market", desc: "Education teaching aids, business reviewers, and everyday student gear.", tags: "Teacher Education • Business • IT" },
+      { id: "UC South", spot: "South Campus Plaza", title: "UC South Campus Exchange", desc: "Textbooks, basic education uniforms, and pre-loved study essentials.", tags: "Basic Ed • Senior High • College" },
+      { id: "UCMed", spot: "Clinical Simulation Wing", title: "UCMed Clinical Exchange", desc: "Stethoscopes, sphygmomanometers, anatomy atlases, and scrub suits.", tags: "Medicine • Nursing • Pharmacy • MedTech" }
+    ];
+
+    const categories = [
+      { name: "All Categories", icon: "sparkles" },
+      { name: "Textbooks & Reviewers", icon: "book-open" },
+      { name: "Uniforms & Apparel", icon: "shirt" },
+      { name: "Calculators & Electronics", icon: "calculator" },
+      { name: "Electronics & Gadgets", icon: "smartphone" },
+      { name: "General Supplies", icon: "pencil-ruler" },
+      { name: "Crafts", icon: "palette" },
+      { name: "Fashion", icon: "shopping-bag" }
+    ];
+
+    const emojiChoices = ["📘", "🧮", "👕", "👖", "📱", "👜", "🎄", "🧽", "🩺", "📐", "💻", "🎒", "🔬", "⚓", "📚"];
+
+    // =========================================================
+    // 2. INITIAL MARKETPLACE ITEMS (WITH RICH METADATA & Q&A)
+    // =========================================================
+    const defaultItems = [
+      {
+        id: 1, title: "Customized Fuzzy wires Christmas Tree", category: "Crafts", campus: "UC Main",
+        price: 350, origPrice: null, condition: "Brand New", type: "Sale", stock: "10 left",
+        seller: "Harry Delantes", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Sanciangko Lobby", time: "1h ago", createdAt: 100, views: 1, emoji: "🎄", status: "Active",
+        description: "Handcrafted fuzzy-wire desk Christmas tree with mini fairy lights. Made to order for dorms or study desks!",
+        qna: [{ user: "Maria C.", question: "Can I request gold and green colors?", answer: "Yes! Just message me before meetup.", time: "35m ago" }]
+      },
+      {
+        id: 2, title: "PATHFIT 1, Movement Competency Training", category: "Textbooks & Reviewers", campus: "UC Main",
+        price: 200, origPrice: 290, condition: "Gently Used", type: "Sale",
+        seller: "Thomas Barriga", sellerDept: "BSIT • 2rd Yr", rating: "5.0",
+        meetupSpot: "Sanciangko Lobby", time: "16d ago", createdAt: 90, views: 3, emoji: "📘", status: "Active",
+        description: "Official UC PATHFIT 1 workbook/textbook. Clean pages with minimal pencil notes on Chapter 1 only.",
+        qna: []
+      },
+      {
+        id: 3, title: "IPHONE 17 PRO MAX", category: "Electronics & Gadgets", campus: "UC Main",
+        price: 6767, origPrice: 7676, condition: "Brand New", type: "Flash",
+        seller: "Esgana Christine", sellerDept: "BSIT • 2th Yr", rating: "4.8",
+        meetupSpot: "Main Library Entrance", time: "16d ago", createdAt: 85, views: 4, emoji: "📱", status: "Active",
+        description: "Flash deal unit with box and tempered glass included. Open for full inspection at UC Main Library lobby.",
+        qna: [{ user: "Kenji R.", question: "Is the price negotiable for cash today?", answer: "Slightly negotiable upon meetup!", time: "2d ago" }]
+      },
+      {
+        id: 4, title: "IPHONE", category: "Electronics & Gadgets", campus: "UC Main",
+        price: 11000, origPrice: 33000, condition: "Gently Used", type: "Sale",
+        seller: "Alexis Tura", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Sanciangko Lobby", time: "16d ago", createdAt: 80, views: 5, emoji: "📲", status: "Active",
+        description: "Well-maintained personal backup phone, 88% battery health, no issues, comes with protective case.",
+        qna: []
+      },
+      {
+        id: 5, title: "A Primer on Developments in Tariff and Trade Policy", category: "Textbooks & Reviewers", campus: "UC Main",
+        price: 650, origPrice: 880, condition: "Gently Used", type: "Sale",
+        seller: "Thomas Barriga", sellerDept: "BSIT • 2rd Yr", rating: "5.0",
+        meetupSpot: "Sanciangko Lobby", time: "16d ago", createdAt: 75, views: 3, emoji: "📕", status: "Active",
+        description: "Essential reference book for Customs Administration majors. Plastic-covered with intact spine.",
+        qna: []
+      },
+      {
+        id: 6, title: "Black HANOI Tote Bag - Medium Size", category: "Fashion", campus: "UC Main",
+        price: 249, origPrice: 350, condition: "Brand New", type: "Sale",
+        seller: "Gabrielle Ababon", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Campus Canteen", time: "21d ago", createdAt: 70, views: 6, emoji: "👜", status: "Active",
+        description: "Sturdy canvas tote bag that easily fits a 14-inch laptop, binders, and tumbler.",
+        qna: []
+      },
+      {
+        id: 7, title: "UC PE Pants - Medium Size", category: "Uniforms & Apparel", campus: "UC Main",
+        price: 200, origPrice: 280, condition: "Like New", type: "Sale",
+        seller: "Gabrielle Ababon", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Sanciangko Lobby", time: "21d ago", createdAt: 65, views: 7, emoji: "👖", status: "Active",
+        description: "Official UC PE jogging pants, Medium size. Worn only twice during prelims, freshly washed.",
+        qna: []
+      },
+      {
+        id: 8, title: "Lady's College Uniform", category: "Uniforms & Apparel", campus: "UC Main",
+        price: 500, origPrice: 800, condition: "Brand New", type: "Sale",
+        seller: "Harry Delantes", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Sanciangko Lobby", time: "22d ago", createdAt: 60, views: 11, emoji: "👔", status: "Active",
+        description: "Unworn spare set of UC Lady's College Uniform (Medium blouse & skirt). Crisp fabric.",
+        qna: []
+      },
+      {
+        id: 9, title: "casio calculator", category: "Calculators & Electronics", campus: "UC Main",
+        price: 500, origPrice: 1000, condition: "Gently Used", type: "Sale",
+        seller: "Esgana Christine", sellerDept: "BSIT • 2rd Yr", rating: "4.8",
+        meetupSpot: "Sanciangko Lobby", time: "24d ago", createdAt: 55, views: 5, emoji: "🧮", status: "Active",
+        description: "PRC board-exam approved scientific calculator. Responsive buttons and clear LCD display.",
+        qna: []
+      },
+      {
+        id: 10, title: "Whiteboard Eraser", category: "General Supplies", campus: "UC Main",
+        price: 0, origPrice: null, condition: "Fair / Academic Usable", type: "Swap",
+        swapFor: "2 Black Whiteboard Markers or 1/4 Index Cards",
+        seller: "Alexis Tura", sellerDept: "BSIT • 2rd Yr", rating: "4.9",
+        meetupSpot: "Sanciangko Lobby", time: "2mo ago", createdAt: 50, views: 14, emoji: "🧽", status: "Active",
+        description: "Magnetic whiteboard eraser for student reporters and org officers. Open to quick campus swap!",
+        qna: []
+      }
+    ];
+
+    const defaultMessages = [
+      {
+        id: 901,
+        itemId: 9,
+        itemTitle: "casio calculator",
+        campus: "UC Main",
+        counterparty: "Esgana Christine",
+        type: "Offer",
+        offerAmount: "₱450 (Counter-Offer)",
+        meetupSpot: "Sanciangko Lobby",
+        meetupTime: "Tomorrow • 1:30 PM",
+        status: "Accepted",
+        thread: [
+          { sender: "You", text: "Hi! Would you accept ₱450? Can meet at Sanciangko Lobby.", time: "Yesterday" },
+          { sender: "Esgana Christine", text: "Deal! See you at Sanciangko Lobby near the guard desk.", time: "2h ago" }
+        ]
+      }
+    ];
+
+    // =========================================================
+    //  STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = "uc_thrifthub_v2";
+    let items = [];
+    let savedIds = new Set();
+    let messages = [];
+    let currentUser = null;
+
+    let currentSlide = 0;
+    let carouselTimer = null;
+    let selectedCampus = "All";
+    let selectedCategory = "All Categories";
+    let selectedType = "All";
+    let viewMode = "grid";
+    let activeActionItemId = null;
+    let offerMode = "listed";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          items = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : structuredClone(defaultItems);
+          savedIds = new Set(parsed.savedIds || []);
+          messages = Array.isArray(parsed.messages) ? parsed.messages : structuredClone(defaultMessages);
+          currentUser = parsed.currentUser || null;
+          return;
+        }
+      } catch (err) {
+        console.warn("Storage fallback:", err);
+      }
+      items = structuredClone(defaultItems);
+      savedIds = new Set();
+      messages = structuredClone(defaultMessages);
+      currentUser = null;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          items,
+          savedIds: Array.from(savedIds),
+          messages,
+          currentUser
+        }));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+      updateAuthUI();
+      updateBadges();
+      renderCategories();
+      renderItems();
+      renderSlide();
+      showToast("Demo data restored to defaults");
+    }
+
+    // =========================================================
+    // 4. HERO CAROUSEL WITH AUTO-PLAY & HOVER PAUSE
+    // =========================================================
+    function renderSlide() {
+      const c = campuses[currentSlide];
+      const campusCount = items.filter(i => i.campus === c.id && i.status !== "Sold").length;
+
+      document.getElementById("campusCounter").textContent = `CAMPUS ${currentSlide + 1} OF ${campuses.length}`;
+      document.getElementById("campusSpot").textContent = c.spot;
+      document.getElementById("campusLiveCount").textContent = `${campusCount} active listing${campusCount === 1 ? '' : 's'}`;
+      document.getElementById("campusTitle").textContent = c.title;
+      document.getElementById("campusDesc").textContent = c.desc;
+      document.getElementById("campusTags").textContent = c.tags;
+      document.getElementById("browseCampusBtnText").textContent = `Browse ${c.id}`;
+
+      const dots = document.getElementById("slideDots");
+      dots.innerHTML = campuses.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentSlide ? 'w-7 bg-lime-300' : 'w-2 bg-white/30 hover:bg-white/50'}"></button>
+      `).join("");
+    }
+
+    function nextSlide() { currentSlide = (currentSlide + 1) % campuses.length; renderSlide(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + campuses.length) % campuses.length; renderSlide(); }
+    function goToSlide(idx) { currentSlide = idx; renderSlide(); }
+
+    function startCarousel() {
+      stopCarousel();
+      carouselTimer = setInterval(nextSlide, 5500);
+    }
+    function stopCarousel() {
+      if (carouselTimer) clearInterval(carouselTimer);
+    }
+    function pauseCarousel() {
+      stopCarousel();
+      const el = document.getElementById("carouselStatusText");
+      if (el) el.textContent = "Paused while viewing";
+    }
+    function resumeCarousel() {
+      startCarousel();
+      const el = document.getElementById("carouselStatusText");
+      if (el) el.textContent = "Auto-rotating campuses";
+    }
+
+    function filterByActiveSlide() {
+      syncCampusFilter(campuses[currentSlide].id);
+      document.getElementById("feedSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // =========================================================
+    // 5. CATEGORIES, FILTERS & VIEW TOGGLE
+    // =========================================================
+    function renderCategories() {
+      const container = document.getElementById("categoryChips");
+      container.innerHTML = categories.map(cat => {
+        const count = cat.name === "All Categories"
+          ? items.length
+          : items.filter(i => i.category === cat.name).length;
+        const active = selectedCategory === cat.name;
+        return `
+          <button onclick="selectCategory('${cat.name}')" class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${
+            active
+              ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm'
+              : 'bg-white text-stone-700 border-stone-200 hover:border-emerald-700 hover:bg-emerald-50/40'
+          }">
+            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${active ? 'text-lime-300' : 'text-emerald-700'}"></i>
+            <span>${cat.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${active ? 'bg-emerald-950/60 text-lime-200' : 'bg-stone-100 text-stone-500'}">${count}</span>
+          </button>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderItems();
+    }
+
+    function syncCampusFilter(val) {
+      selectedCampus = val;
+      document.getElementById("navCampusSelect").value = val;
+      document.getElementById("feedCampusSelect").value = val;
+      renderItems();
+    }
+
+    function setTypeFilter(type) {
+      selectedType = type;
+      document.querySelectorAll(".type-tab").forEach(btn => {
+        btn.classList.remove("bg-white", "text-emerald-950", "shadow-sm");
+        btn.classList.add("text-stone-600");
+      });
+      const activeBtn = document.getElementById(`tab-${type}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-white", "text-emerald-950", "shadow-sm");
+        activeBtn.classList.remove("text-stone-600");
+      }
+      renderItems();
+    }
+
+    function setQuickTab(tab) {
+      setTypeFilter(tab);
+      document.getElementById("feedSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const gridBtn = document.getElementById("viewGridBtn");
+      const compactBtn = document.getElementById("viewCompactBtn");
+      if (mode === "grid") {
+        gridBtn.className = "p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition";
+        compactBtn.className = "p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition";
+      } else {
+        compactBtn.className = "p-1.5 rounded-full bg-white text-emerald-900 shadow-2xs transition";
+        gridBtn.className = "p-1.5 rounded-full text-stone-500 hover:text-stone-800 transition";
+      }
+      renderItems();
+    }
+
+    function resetFilters() {
+      selectedCampus = "All";
+      selectedCategory = "All Categories";
+      selectedType = "All";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("navCampusSelect").value = "All";
+      document.getElementById("feedCampusSelect").value = "All";
+      document.getElementById("conditionFilterSelect").value = "All";
+      document.getElementById("sortSelect").value = "newest";
+      setTypeFilter("All");
+      renderCategories();
+      renderItems();
+    }
+
+    // =========================================================
+    // 6. MARKETPLACE FEED RENDERING (GRID & COMPACT)
+    // =========================================================
+    function getDiscountPct(item) {
+      if (!item.origPrice || item.origPrice <= item.price) return 0;
+      return Math.round(((item.origPrice - item.price) / item.origPrice) * 100);
+    }
+
+    function renderItems() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const conditionFilter = document.getElementById("conditionFilterSelect").value;
+      const sortBy = document.getElementById("sortSelect").value;
+
+      // Update Hero Quick Stats
+      const swapCount = items.filter(i => i.type === "Swap" && i.status !== "Sold").length;
+      const flashCount = items.filter(i => i.type === "Flash" && i.status !== "Sold").length;
+      document.getElementById("heroSwapCount").textContent = `${swapCount} available`;
+      document.getElementById("heroFlashCount").textContent = `${flashCount} flash deal${flashCount === 1 ? '' : 's'}`;
+
+      // Show/Hide Reset Button
+      const isFiltered = selectedCampus !== "All" || selectedCategory !== "All Categories" || selectedType !== "All" || conditionFilter !== "All" || query !== "";
+      document.getElementById("clearFiltersBtn").classList.toggle("hidden", !isFiltered);
+
+      let filtered = items.filter(item => {
+        const matchesCampus = selectedCampus === "All" || item.campus === selectedCampus;
+        const matchesCat = selectedCategory === "All Categories" || item.category === selectedCategory;
+        const matchesCond = conditionFilter === "All" || item.condition === conditionFilter;
+        const matchesSearch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.seller.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query));
+
+        let matchesType = true;
+        if (selectedType === "Swaps") matchesType = item.type === "Swap";
+        if (selectedType === "Free") matchesType = item.price === 0 || item.type === "Free";
+        if (selectedType === "Flash") matchesType = item.type === "Flash";
+
+        return matchesCampus && matchesCat && matchesCond && matchesSearch && matchesType;
+      });
+
+      // Sorting
+      filtered.sort((a, b) => {
+        if (sortBy === "price-asc") return a.price - b.price;
+        if (sortBy === "price-desc") return b.price - a.price;
+        if (sortBy === "discount") return getDiscountPct(b) - getDiscountPct(a);
+        if (sortBy === "views") return b.views - a.views;
+        return (b.createdAt || b.id) - (a.createdAt || a.id);
+      });
+
+      document.getElementById("feedResultCount").textContent = `${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById("itemsGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add("hidden");
+
+      if (viewMode === "compact") {
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3.5";
+        grid.innerHTML = filtered.map(item => renderCompactCard(item)).join("");
+      } else {
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5";
+        grid.innerHTML = filtered.map(item => renderGridCard(item)).join("");
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderGridCard(item) {
+      const discount = getDiscountPct(item);
+      const isSaved = savedIds.has(item.id);
+      const isSwap = item.type === "Swap";
+      const isSold = item.status === "Sold";
+      const initials = item.seller.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+      return `
+        <div onclick="openDetailModal(${item.id})" class="group cursor-pointer bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-700/40 transition-all duration-200 flex flex-col justify-between ${isSold ? 'opacity-70' : ''}">
+          <div>
+            <!-- Visual Area -->
+            <div class="relative h-44 bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex items-center justify-center text-5xl overflow-hidden">
+              <span class="group-hover:scale-110 transition-transform duration-300 select-none">${item.emoji}</span>
+              
+              <!-- Top Left Badges -->
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 max-w-[78%]">
+                <span class="bg-white/95 text-emerald-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs">${item.campus}</span>
+                ${isSold ? `<span class="bg-stone-800 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Sold / Swapped</span>` : ''}
+                ${!isSold && isSwap ? `<span class="bg-teal-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">Direct Swap</span>` : ''}
+                ${!isSold && item.type === 'Flash' ? `<span class="bg-orange-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">⚡ Flash</span>` : ''}
+                ${!isSold && item.stock ? `<span class="bg-stone-900/80 text-white text-[10px] font-bold px-2 py-1 rounded-full">${item.stock}</span>` : ''}
+              </div>
+
+              <!-- Quick View Pill on Hover -->
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 left-2.5 bg-stone-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 backdrop-blur-xs">
+                <i data-lucide="eye" class="w-3 h-3 text-lime-300"></i> Quick View & Q&A
+              </span>
+
+              <!-- Save Bookmark Button -->
+              <button onclick="event.stopPropagation(); toggleSave(${item.id})" aria-label="Bookmark item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-2xs transition hover:scale-105">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-600'}"></i>
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide truncate">${item.category}</span>
+                ${item.qna && item.qna.length ? `<span class="text-[10px] font-bold text-stone-500 flex items-center gap-1 shrink-0"><i data-lucide="message-circle" class="w-3 h-3"></i> ${item.qna.length}</span>` : ''}
+              </div>
+              <h3 class="font-bold text-stone-900 text-sm line-clamp-2 min-h-[2.5rem] group-hover:text-emerald-900 transition">${item.title}</h3>
+
+              <!-- Price & Discount -->
+              <div class="flex items-baseline gap-2 pt-0.5">
+                <span class="text-lg font-extrabold text-stone-900">${item.price === 0 ? (isSwap ? 'Swap Trade' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                ${item.origPrice ? `<span class="text-xs text-stone-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
+                ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between pt-1.5 gap-2">
+                <span class="text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-full truncate">${item.condition}</span>
+                <button ${isSold ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="shrink-0 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition ${
+                  isSold
+                    ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                    : isSwap
+                      ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-2xs'
+                      : 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-2xs'
+                }">
+                  ${isSold ? 'Closed' : (isSwap ? 'Propose Swap' : 'Buy / Offer')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seller Footer with Verified UC Student Badge -->
+          <div class="px-4 py-2.5 bg-[#FAF8F5] border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+            <div class="flex items-center gap-1.5 truncate">
+              <span class="w-6 h-6 rounded-full bg-emerald-900 text-lime-300 font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</span>
+              <span class="font-semibold text-stone-700 truncate">${item.seller}</span>
+              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" title="Verified UC Webmaster"></i>
+            </div>
+            <span class="shrink-0">${item.time} • ${item.views}v</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompactCard(item) {
+      const discount = getDiscountPct(item);
+      const isSaved = savedIds.has(item.id);
+      const isSwap = item.type === "Swap";
+      const isSold = item.status === "Sold";
+
+      return `
+        <div onclick="openDetailModal(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-stone-200/90 p-3.5 shadow-2xs hover:shadow-md hover:border-emerald-700/40 transition flex items-center gap-3.5 ${isSold ? 'opacity-70' : ''}">
+          <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex items-center justify-center text-3xl shrink-0">
+            ${item.emoji}
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-950 px-2 py-0.5 rounded-full">${item.campus}</span>
+              <span class="text-[10px] font-semibold text-stone-500">${item.condition}</span>
+              ${discount > 0 ? `<span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">${discount}% OFF</span>` : ''}
+            </div>
+            <h3 class="font-bold text-stone-900 text-sm truncate">${item.title}</h3>
+            <div class="flex items-center justify-between pt-0.5">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-base font-extrabold text-stone-900">${item.price === 0 ? (isSwap ? 'Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                <span class="text-[11px] text-stone-500">• ${item.seller}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="event.stopPropagation(); toggleSave(${item.id})" class="p-1.5 rounded-full hover:bg-stone-100">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-500'}"></i>
+                </button>
+                <button ${isSold ? 'disabled' : ''} onclick="event.stopPropagation(); openActionModal(${item.id})" class="text-xs font-extrabold px-3 py-1 rounded-full ${
+                  isSold ? 'bg-stone-200 text-stone-500' : (isSwap ? 'bg-teal-700 text-white' : 'bg-emerald-800 text-white')
+                }">
+                  ${isSold ? 'Closed' : (isSwap ? 'Swap' : 'Offer')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. ITEM QUICK-VIEW & Q&A DETAIL MODAL
+    // =========================================================
+    function openDetailModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.views += 1;
+      saveState();
+      renderItems();
+
+      const discount = getDiscountPct(item);
+      const isSaved = savedIds.has(item.id);
+      const isSwap = item.type === "Swap";
+      const isSold = item.status === "Sold";
+      const initials = item.seller.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+      const qnaHtml = (item.qna && item.qna.length)
+        ? item.qna.map(q => `
+            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/70 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-stone-800">${q.user}</span>
+                <span class="text-stone-400">${q.time}</span>
+              </div>
+              <p class="text-xs text-stone-700 font-medium">Q: ${q.question}</p>
+              ${q.answer ? `<p class="text-xs text-emerald-900 bg-emerald-50 px-2.5 py-1.5 rounded-lg font-semibold">↳ Seller: ${q.answer}</p>` : `<p class="text-[11px] text-stone-400 italic">Awaiting seller reply...</p>`}
+            </div>
+          `).join("")
+        : `<p class="text-xs text-stone-500 bg-stone-50 p-3 rounded-xl text-center">No public questions yet. Ask about condition, edition, or meetup time!</p>`;
+
+      document.getElementById("detailModalContent").innerHTML = `
+        <div class="p-6 space-y-5">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="bg-emerald-900 text-lime-300 text-xs font-extrabold px-3 py-1 rounded-full">${item.campus}</span>
+              <span class="text-xs font-bold text-stone-500">${item.category}</span>
+            </div>
+            <button onclick="closeModal('detailModal')" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Hero Split -->
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-5">
+            <div class="sm:col-span-2 h-48 sm:h-auto rounded-2xl bg-gradient-to-br from-[#F2EFE9] to-[#E6E0D5] flex flex-col items-center justify-center p-4 relative">
+              <span class="text-6xl">${item.emoji}</span>
+              <span class="mt-3 text-[11px] font-bold text-stone-600 bg-white/80 px-3 py-1 rounded-full">${item.condition}</span>
+            </div>
+
+            <div class="sm:col-span-3 space-y-3">
+              <h2 class="text-xl font-extrabold text-stone-900 leading-snug">${item.title}</h2>
+              
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-2xl font-extrabold text-emerald-950">${item.price === 0 ? (isSwap ? 'Direct Swap' : 'FREE') : '₱' + item.price.toLocaleString()}</span>
+                ${item.origPrice ? `<span class="text-sm text-stone-400 line-through">₱${item.origPrice.toLocaleString()}</span>` : ''}
+                ${discount > 0 ? `<span class="text-xs font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">${discount}% OFF</span>` : ''}
+              </div>
+
+              ${item.swapFor ? `
+                <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950">
+                  <span class="font-extrabold">Looking to Swap For:</span> ${item.swapFor}
+                </div>
+              ` : ''}
+
+              <p class="text-sm text-stone-600 leading-relaxed">${item.description || 'Verified student listing on UC ThriftHub.'}</p>
+
+              <!-- Verified Meetup Spot Pill -->
+              <div class="flex items-center gap-2 text-xs font-bold text-stone-700 bg-stone-100 px-3 py-2 rounded-xl">
+                <i data-lucide="map-pin" class="w-4 h-4 text-orange-600 shrink-0"></i>
+                <span>Verified Meetup Spot: <strong class="text-stone-900">${item.meetupSpot || 'Sanciangko Lobby'}</strong></span>
+              </div>
+
+              <!-- Seller Trust Card -->
+              <div class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-emerald-900 text-lime-300 font-extrabold text-xs flex items-center justify-center">${initials}</div>
+                  <div>
+                    <div class="text-xs font-extrabold text-stone-900 flex items-center gap-1">
+                      ${item.seller}
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    </div>
+                    <div class="text-[11px] text-stone-500">${item.sellerDept || 'Verified UC Webmaster'}</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-extrabold text-amber-600">★ ${item.rating || '4.9'}</div>
+                  <div class="text-[10px] text-stone-400">Student Rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2.5 pt-1">
+            <button ${isSold ? 'disabled' : ''} onclick="closeModal('detailModal'); openActionModal(${item.id})" class="flex-1 py-3 rounded-xl font-extrabold text-sm text-white transition shadow-sm ${
+              isSold ? 'bg-stone-300 cursor-not-allowed' : (isSwap ? 'bg-teal-700 hover:bg-teal-800' : 'bg-emerald-800 hover:bg-emerald-900')
+            }">
+              ${isSold ? 'Item Closed' : (isSwap ? 'Propose Campus Swap' : 'Buy or Make Student Offer')}
+            </button>
+            <button onclick="toggleSave(${item.id}); openDetailModal(${item.id})" class="px-4 py-3 rounded-xl border border-stone-200 hover:bg-stone-50 font-bold text-xs flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-orange-500 text-orange-500' : 'text-stone-600'}"></i>
+              <span>${isSaved ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
+
+          <!-- Public Q&A Thread -->
+          <div class="border-t border-stone-200 pt-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Public Student Q&A (${(item.qna || []).length})</h4>
+            <div class="space-y-2 max-h-44 overflow-y-auto">${qnaHtml}</div>
+            <form onsubmit="submitQuestion(event, ${item.id})" class="flex gap-2">
+              <input id="qnaInput-${item.id}" required placeholder="Ask seller about edition, size, or availability..." class="flex-1 px-3.5 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+              <button type="submit" class="bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Ask</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      openModal("detailModal");
+      lucide.createIcons();
+    }
+
+    function submitQuestion(e, itemId) {
+      e.preventDefault();
+      const input = document.getElementById(`qnaInput-${itemId}`);
+      const qText = input.value.trim();
+      if (!qText) return;
+
+      const item = items.find(i => i.id === itemId);
+      if (!item.qna) item.qna = [];
+      const asker = currentUser ? currentUser.name : "UC Webmaster";
+      item.qna.push({
+        user: asker,
+        question: qText,
+        answer: null,
+        time: "Just now"
+      });
+      saveState();
+      openDetailModal(itemId);
+      showToast("Question posted to seller's listing!");
+    }
+
+    // =========================================================
+    // 8. MAKE AN OFFER / SWAP / MEETUP MODAL
+    // =========================================================
+    function openActionModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      activeActionItemId = id;
+      const isSwap = item.type === "Swap" || item.price === 0;
+
+      document.getElementById("actionModalTitle").textContent = item.type === "Swap" ? "Propose Direct Campus Swap" : "Buy or Make Student Offer";
+      document.getElementById("actionItemSummary").innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${item.emoji}</span>
+          <div>
+            <div class="font-bold text-stone-900 text-xs sm:text-sm">${item.title}</div>
+            <div class="text-[11px] text-stone-500">Seller: <strong>${item.seller}</strong> • ${item.campus}</div>
+          </div>
+        </div>
+      `;
+
+      // Toggle Offer vs Swap sections
+      document.getElementById("offerPriceSection").classList.toggle("hidden", isSwap);
+      document.getElementById("swapOfferSection").classList.toggle("hidden", item.type !== "Swap");
+
+      if (!isSwap) {
+        document.getElementById("listedPriceTag").textContent = `₱${item.price.toLocaleString()}`;
+        document.getElementById("counterPriceInput").value = Math.max(0, Math.round(item.price * 0.9));
+        setOfferMode("listed");
+      }
+
+      // Pre-select campus meetup spot
+      const spotSelect = document.getElementById("meetupSpotSelect");
+      if (item.meetupSpot) {
+        const exists = Array.from(spotSelect.options).some(o => o.value === item.meetupSpot);
+        if (!exists) {
+          const opt = new Option(item.meetupSpot, item.meetupSpot);
+          spotSelect.add(opt);
+        }
+        spotSelect.value = item.meetupSpot;
+      }
+
+      openModal("actionModal");
+      lucide.createIcons();
+    }
+
+    function setOfferMode(mode) {
+      offerMode = mode;
+      const listedBtn = document.getElementById("offerListedBtn");
+      const counterBtn = document.getElementById("offerCounterBtn");
+      const wrapper = document.getElementById("counterPriceWrapper");
+
+      if (mode === "listed") {
+        listedBtn.className = "py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 text-xs font-extrabold transition";
+        counterBtn.className = "py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition";
+        wrapper.classList.add("hidden");
+      } else {
+        counterBtn.className = "py-2 px-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-950 text-xs font-extrabold transition";
+        listedBtn.className = "py-2 px-3 rounded-xl border border-stone-200 bg-white text-stone-600 text-xs font-bold hover:border-emerald-700 transition";
+        wrapper.classList.remove("hidden");
+      }
+    }
+
+    function submitAction(e) {
+      e.preventDefault();
+      const item = items.find(i => i.id === activeActionItemId);
+      if (!item) return;
+
+      const spot = document.getElementById("meetupSpotSelect").value;
+      const timeSlot = document.getElementById("meetupTimeSelect").value;
+      const note = document.getElementById("actionMessage").value.trim();
+
+      let offerSummary = "";
+      if (item.type === "Swap") {
+        const swapItem = document.getElementById("swapOfferItemInput").value.trim() || "Student Swap Item";
+        offerSummary = `Swap: ${swapItem}`;
+      } else if (item.price === 0) {
+        offerSummary = "Free Item Claim";
+      } else if (offerMode === "counter") {
+        const customPrice = Number(document.getElementById("counterPriceInput").value) || item.price;
+        offerSummary = `₱${customPrice.toLocaleString()} (Counter-Offer)`;
+      } else {
+        offerSummary = `₱${item.price.toLocaleString()} (Listed Price)`;
+      }
+
+      const newThread = {
+        id: Date.now(),
+        itemId: item.id,
+        itemTitle: item.title,
+        campus: item.campus,
+        counterparty: item.seller,
+        type: item.type === "Swap" ? "Swap" : "Offer",
+        offerAmount: offerSummary,
+        meetupSpot: spot,
+        meetupTime: timeSlot,
+        status: "Pending",
+        thread: [
+          { sender: "You", text: `${offerSummary} • Meetup at ${spot} (${timeSlot}). "${note}"`, time: "Just now" }
+        ]
+      };
+
+      messages.unshift(newThread);
+      saveState();
+      updateBadges();
+      e.target.reset();
+      closeModal("actionModal");
+      showToast("Offer sent! Track it in your Meetup Inbox.");
+
+      // Simulated Seller Auto-Response after 3.5 seconds
+      setTimeout(() => {
+        const target = messages.find(m => m.id === newThread.id);
+        if (target && target.status === "Pending") {
+          target.status = "Meetup Scheduled";
+          target.thread.push({
+            sender: item.seller,
+            text: `Hi Webmaster! Sounds good to me. Let's meet at ${spot} (${timeSlot}). See you!`,
+            time: "Just now"
+          });
+          saveState();
+          updateBadges();
+          if (!document.getElementById("inboxModal").classList.contains("hidden")) {
+            renderInboxModal();
+          }
+          showToast(`${item.seller} accepted your meetup request!`);
+        }
+      }, 3500);
+    }
+
+    // =========================================================
+    // 9. INBOX / MEETUP CHAT MODAL
+    // =========================================================
+    function renderInboxModal() {
+      const container = document.getElementById("inboxContainer");
+      if (messages.length === 0) {
+        container.innerHTML = `<p class="text-sm text-stone-500 text-center py-8">No active offers or meetup requests yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = messages.map(m => {
+        const statusColor = m.status === "Meetup Scheduled" || m.status === "Accepted"
+          ? "bg-emerald-100 text-emerald-900"
+          : "bg-amber-100 text-amber-900";
+
+        return `
+          <div class="rounded-2xl border border-stone-200 p-4 space-y-3 bg-[#FAF8F5]">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-stone-900">${m.itemTitle}</div>
+                <div class="text-[11px] text-stone-500">With <strong>${m.counterparty}</strong> • ${m.offerAmount}</div>
+              </div>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0 ${statusColor}">${m.status}</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-stone-600 bg-white px-3 py-1.5 rounded-xl border border-stone-200/70">
+              <span>📍 ${m.meetupSpot}</span>
+              <span>•</span>
+              <span>🕒 ${m.meetupTime}</span>
+            </div>
+
+            <div class="space-y-1.5 max-h-36 overflow-y-auto">
+              ${m.thread.map(msg => `
+                <div class="text-xs p-2.5 rounded-xl ${msg.sender === 'You' ? 'bg-emerald-900 text-white ml-6' : 'bg-white border border-stone-200 text-stone-800 mr-6'}">
+                  <div class="flex justify-between text-[10px] opacity-75 mb-0.5 font-bold">
+                    <span>${msg.sender}</span>
+                    <span>${msg.time}</span>
+                  </div>
+                  <p>${msg.text}</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <form onsubmit="sendInboxReply(event, ${m.id})" class="flex gap-2">
+              <input id="replyInput-${m.id}" required placeholder="Send quick meetup reply..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+              <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">Send</button>
+            </form>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendInboxReply(e, msgId) {
+      e.preventDefault();
+      const input = document.getElementById(`replyInput-${msgId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const threadObj = messages.find(m => m.id === msgId);
+      if (threadObj) {
+        threadObj.thread.push({ sender: "You", text, time: "Just now" });
+        saveState();
+        renderInboxModal();
+      }
+    }
+
+    // =========================================================
+    // 10. MY HUB (STUDENT DASHBOARD)
+    // =========================================================
+    function renderMyHubModal() {
+      const container = document.getElementById("myHubContainer");
+      const userName = currentUser ? currentUser.name : "Webmaster Student";
+      const userDept = currentUser ? currentUser.dept : "Guest Student Session";
+      document.getElementById("myHubSubtitle").textContent = `${userName} • ${userDept}`;
+
+      const myListings = items.filter(i => i.isMine || (currentUser && i.seller === currentUser.name));
+
+      container.innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-center">
+            <div class="text-lg font-extrabold text-emerald-950">${myListings.length}</div>
+            <div class="text-[11px] font-bold text-emerald-800">My Listings</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200/70 text-center">
+            <div class="text-lg font-extrabold text-orange-950">${savedIds.size}</div>
+            <div class="text-[11px] font-bold text-orange-800">Saved Items</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200 text-center">
+            <div class="text-lg font-extrabold text-stone-900">${messages.length}</div>
+            <div class="text-[11px] font-bold text-stone-600">Active Offers</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Your Posted Listings</h4>
+          <button onclick="closeModal('myHubModal'); openPostModal()" class="text-xs font-extrabold text-emerald-800 hover:underline">+ Post New</button>
+        </div>
+
+        ${myListings.length === 0
+          ? `<div class="text-center py-8 bg-[#FAF8F5] rounded-2xl border border-stone-200/80 space-y-2">
+              <p class="text-xs font-bold text-stone-600">You haven't posted any campus listings yet.</p>
+              <button onclick="closeModal('myHubModal'); openPostModal()" class="bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-full">Create First Listing</button>
+            </div>`
+          : `<div class="space-y-2.5">
+              ${myListings.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-stone-200 bg-white">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="text-2xl">${item.emoji}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-stone-900 truncate">${item.title}</div>
+                      <div class="text-[11px] text-stone-500">${item.campus} • ${item.price === 0 ? item.type : '₱' + item.price} • <strong class="${item.status === 'Sold' ? 'text-orange-600' : 'text-emerald-700'}">${item.status || 'Active'}</strong></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleItemSoldStatus(${item.id})" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 transition">
+                      ${item.status === 'Sold' ? 'Relist' : 'Mark Sold'}
+                    </button>
+                    <button onclick="deleteMyListing(${item.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition" title="Delete Listing">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>`
+        }
+      `;
+      lucide.createIcons();
+    }
+
+    function toggleItemSoldStatus(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.status = item.status === "Sold" ? "Active" : "Sold";
+      saveState();
+      renderMyHubModal();
+      renderItems();
+      renderSlide();
+      showToast(`Listing marked as ${item.status}`);
+    }
+
+    function deleteMyListing(id) {
+      items = items.filter(i => i.id !== id);
+      savedIds.delete(id);
+      saveState();
+      updateBadges();
+      renderMyHubModal();
+      renderCategories();
+      renderItems();
+      renderSlide();
+      showToast("Listing removed from UC ThriftHub");
+    }
+
+    // =========================================================
+    // 11. ENHANCED POST LISTING FORM
+    // =========================================================
+    function openPostModal() {
+      const picker = document.getElementById("emojiPicker");
+      const currentEmoji = document.getElementById("newEmoji").value || "📘";
+      picker.innerHTML = emojiChoices.map(em => `
+        <button type="button" onclick="selectPostEmoji('${em}')" class="w-9 h-9 rounded-xl text-lg flex items-center justify-center border transition ${
+          em === currentEmoji ? 'border-emerald-700 bg-emerald-50 scale-105' : 'border-stone-200 bg-white hover:bg-stone-50'
+        }">${em}</button>
+      `).join("");
+      autoFillMeetupSpot();
+      openModal("postModal");
+    }
+
+    function selectPostEmoji(em) {
+      document.getElementById("newEmoji").value = em;
+      openPostModal();
+    }
+
+    function autoFillMeetupSpot() {
+      const campusId = document.getElementById("newCampus").value;
+      const found = campuses.find(c => c.id === campusId);
+      if (found) {
+        document.getElementById("newMeetupSpot").value = found.spot;
+      }
+    }
+
+    function togglePriceField() {
+      const type = document.getElementById("newType").value;
+      const priceInput = document.getElementById("newPrice");
+      const swapForWrapper = document.getElementById("swapForWrapper");
+
+      swapForWrapper.classList.toggle("hidden", type !== "Swap");
+
+      if (type === "Swap" || type === "Free") {
+        priceInput.value = 0;
+        priceInput.readOnly = true;
+      } else {
+        priceInput.readOnly = false;
+        if (Number(priceInput.value) === 0) priceInput.value = 250;
+      }
+    }
+
+    function handleCreateListing(e) {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const campus = document.getElementById("newCampus").value;
+      const category = document.getElementById("newCategory").value;
+      const type = document.getElementById("newType").value;
+      const price = Number(document.getElementById("newPrice").value);
+      const origPrice = Number(document.getElementById("newOrigPrice").value) || null;
+      const condition = document.getElementById("newCondition").value;
+      const meetupSpot = document.getElementById("newMeetupSpot").value.trim();
+      const description = document.getElementById("newDescription").value.trim();
+      const swapFor = document.getElementById("newSwapFor").value.trim();
+      const emoji = document.getElementById("newEmoji").value || "📦";
+
+      const seller = currentUser ? currentUser.name : "Webmaster Student";
+      const sellerDept = currentUser ? currentUser.dept : "Verified UC Student";
+
+      items.unshift({
+        id: Date.now(),
+        title,
+        category,
+        campus,
+        price,
+        origPrice,
+        condition,
+        type,
+        swapFor: type === "Swap" ? swapFor : null,
+        meetupSpot,
+        description,
+        seller,
+        sellerDept,
+        rating: "5.0",
+        time: "Just now",
+        createdAt: Date.now(),
+        views: 1,
+        emoji,
+        status: "Active",
+        isMine: true,
+        qna: []
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById("newEmoji").value = "📘";
+      togglePriceField();
+      closeModal("postModal");
+      renderCategories();
+      renderItems();
+      renderSlide();
+      showToast("Listing published to UC ThriftHub!");
+    }
+
+    // =========================================================
+    // 12. SAVED WISHLIST, AUTH & UTILITIES
+    // =========================================================
+    function toggleSave(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast("Removed from saved wishlist");
+      } else {
+        savedIds.add(id);
+        showToast("Saved to your UC ThriftHub wishlist");
+      }
+      saveState();
+      updateBadges();
+      renderItems();
+      renderSavedModal();
+    }
+
+    function updateBadges() {
+      document.getElementById("savedBadge").textContent = savedIds.size;
+      document.getElementById("heroSavedCount").textContent = `${savedIds.size} saved`;
+
+      const inboxBadge = document.getElementById("inboxBadge");
+      if (messages.length > 0) {
+        inboxBadge.textContent = messages.length;
+        inboxBadge.classList.remove("hidden");
+      } else {
+        inboxBadge.classList.add("hidden");
+      }
+    }
+
+    function renderSavedModal() {
+      const container = document.getElementById("savedListContainer");
+      const savedItems = items.filter(i => savedIds.has(i.id));
+      if (savedItems.length === 0) {
+        container.innerHTML = `<p class="text-sm text-stone-500 text-center py-6">No saved items yet. Click the bookmark icon on any listing!</p>`;
+        return;
+      }
+      container.innerHTML = savedItems.map(i => `
+        <div class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-2xl">${i.emoji}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-stone-900 truncate">${i.title}</div>
+              <div class="text-[11px] text-stone-500">${i.campus} • ${i.price === 0 ? i.type : '₱' + i.price.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="closeModal('savedModal'); openDetailModal(${i.id})" class="text-xs font-bold text-emerald-800 hover:underline">View</button>
+            <button onclick="toggleSave(${i.id})" class="text-xs font-bold text-orange-600 hover:underline">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleAuthBtnClick() {
+      if (currentUser) {
+        openModal("myHubModal");
+      } else {
+        openModal("authModal");
+      }
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const name = document.getElementById("studentNameInput").value.trim();
+      const dept = document.getElementById("studentDeptInput").value.trim();
+      const email = document.getElementById("studentEmailInput").value.trim();
+
+      currentUser = { name, dept, email };
+      saveState();
+      updateAuthUI();
+      closeModal("authModal");
+      showToast(`Welcome back, ${name}!`);
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById("authBtn");
+      const label = document.getElementById("authBtnLabel");
+      if (currentUser) {
+        label.textContent = currentUser.name.split(" ")[0];
+        btn.classList.replace("bg-stone-900", "bg-emerald-900");
+      } else {
+        label.textContent = "Sign In";
+        btn.classList.replace("bg-emerald-900", "bg-stone-900");
+      }
+    }
+
+    function showInfoModal(title, body) {
+      document.getElementById("infoModalTitle").textContent = title;
+      document.getElementById("infoModalBody").textContent = body;
+      openModal("infoModal");
+    }
+
+    function openModal(id) {
+      if (id === "savedModal") renderSavedModal();
+      if (id === "inboxModal") renderInboxModal();
+      if (id === "myHubModal") renderMyHubModal();
+      document.getElementById(id).classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      t.classList.remove("hidden");
+      lucide.createIcons();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.querySelectorAll("[id$='Modal']").forEach(modal => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal(modal.id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+      if (e.key === "Escape") {
+        document.querySelectorAll("[id$='Modal']").forEach(m => m.classList.add("hidden"));
+      }
+    });
+
+    // INITIALIZE APP
+    loadState();
+    updateAuthUI();
+    updateBadges();
+    renderSlide();
+    startCarousel();
+    renderCategories();
+    renderItems();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
